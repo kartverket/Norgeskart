@@ -88,14 +88,11 @@ export const CoordinateInfo = ({ lat, lon, inputCRS }: CoordinateInfoProps) => {
           label={t('infoBox.coordinateSection.differentCrs')}
           textColor="black"
           showAllProjections
-          showInfoPopover={false}
+          showInfoPopoverOnMobileOnly
         />
       </HStack>
 
-      <Alert
-        status="info"
-        title={t('map.settings.layers.projection.popover.title')}
-      >
+      <Alert status="info" display={{ base: 'none', lg: 'flex' }}>
         {t('map.settings.layers.projection.popover.body')}
       </Alert>
 
