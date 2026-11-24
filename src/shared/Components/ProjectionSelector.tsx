@@ -49,6 +49,7 @@ export interface ProjectionSelectorProps {
   textColor: 'white' | 'black' | 'green.700';
   hideBorders?: boolean;
   showAllProjections?: boolean;
+  showInfoPopover?: boolean;
   disabled?: boolean;
   disabledReason?: string;
 }
@@ -113,7 +114,7 @@ export const ProjectionSelector = (props: ProjectionSelectorProps) => {
             ))}
           </SelectContent>
         </SelectRoot>
-        <ProjectionPopover />
+        {props.showInfoPopover !== false && <ProjectionPopover />}
       </HStack>
     </VStack>
   );

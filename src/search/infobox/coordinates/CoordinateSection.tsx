@@ -1,4 +1,5 @@
 import {
+  Alert,
   Box,
   Button,
   HStack,
@@ -87,8 +88,16 @@ export const CoordinateInfo = ({ lat, lon, inputCRS }: CoordinateInfoProps) => {
           label={t('infoBox.coordinateSection.differentCrs')}
           textColor="black"
           showAllProjections
+          showInfoPopover={false}
         />
       </HStack>
+
+      <Alert
+        status="info"
+        title={t('map.settings.layers.projection.popover.title')}
+      >
+        {t('map.settings.layers.projection.popover.body')}
+      </Alert>
 
       <Box mt={2}>
         <CoordinateText
