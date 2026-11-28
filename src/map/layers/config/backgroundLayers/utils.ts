@@ -13,7 +13,6 @@ import TileWMS from 'ol/source/TileWMS';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import { getUrlParameter } from '../../../../shared/utils/urlUtils';
 import { mapAtom } from '../../../atoms';
-import { backgroundLayerCapabilitiesCacheAtom } from './atoms';
 import { nibTileLoadFunction } from './loadFunctions';
 import {
   BackgroundLayer,
@@ -34,32 +33,33 @@ const BACKGROUND_SOURCE_OPTIONS = { transition: 0 };
 // No preload
 const BACKGROUND_LAYER_OPTIONS = { preload: 0 };
 
+// Capabilities per URL, as the promise: layers sharing a service (topo, topo_graa, ...) and calls
+// racing at startup (layer effect + projection change) share one fetch instead of one each.
+const capabilitiesCache = new Map<string, Promise<string>>();
+
+const fetchCapabilities = (url: string): Promise<string> => {
+  let pending = capabilitiesCache.get(url);
+  if (!pending) {
+    pending = fetch(url).then((response) => {
+      if (!response.ok) {
+        throw new Error(`Failed to fetch capabilities: ${response.statusText}`);
+      }
+      return response.text();
+    });
+    pending.catch(() => capabilitiesCache.delete(url));
+    capabilitiesCache.set(url, pending);
+  }
+  return pending;
+};
+
 export const getWMTSLayer = async (
   layerConfig: WMTSBackgroundLayer,
   projection = 'EPSG:25833',
 ) => {
-  const store = getDefaultStore();
-
   try {
-    const cache = store.get(backgroundLayerCapabilitiesCacheAtom);
-    let capabilitiesText: string;
-    if (cache[layerConfig.layerName]) {
-      capabilitiesText = cache[layerConfig.layerName]!;
-    } else {
-      const capabilitiesResponse = await fetch(
-        layerConfig.provider.capabilitiesUrl,
-      );
-      if (!capabilitiesResponse.ok) {
-        throw new Error(
-          `Failed to fetch capabilities for layer ${layerConfig.layerName}: ${capabilitiesResponse.statusText}`,
-        );
-      }
-      capabilitiesText = await capabilitiesResponse.text();
-      store.set(backgroundLayerCapabilitiesCacheAtom, {
-        ...cache,
-        [layerConfig.layerName]: capabilitiesText,
-      });
-    }
+    const capabilitiesText = await fetchCapabilities(
+      layerConfig.provider.capabilitiesUrl,
+    );
     const parser = new WMTSCapabilities();
     const capabilities = parser.read(capabilitiesText);
     const advertised = (name?: string) =>
