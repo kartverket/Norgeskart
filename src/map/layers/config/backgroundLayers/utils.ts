@@ -37,7 +37,7 @@ const BACKGROUND_LAYER_OPTIONS = { preload: 0 };
 // racing at startup (layer effect + projection change) share one fetch instead of one each.
 const capabilitiesCache = new Map<string, Promise<string>>();
 
-const fetchCapabilities = (url: string): Promise<string> => {
+export const fetchCapabilities = (url: string): Promise<string> => {
   let pending = capabilitiesCache.get(url);
   if (!pending) {
     pending = fetch(url).then((response) => {

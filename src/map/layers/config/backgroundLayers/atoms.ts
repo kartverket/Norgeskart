@@ -21,6 +21,7 @@ import { topoCacheBackgroundLayers } from './topoCache';
 import { EmptyBackgroundLayer } from './types';
 import {
   clearBackgroundLayer,
+  fetchCapabilities,
   getVectorTileLayer,
   getWMSLayer,
   getWMTSLayer,
@@ -46,6 +47,17 @@ const getDefaultBackgroundLayer = (): BackgroundLayerName => {
     getEnv().defaultBackgroundLayer) as BackgroundLayerName;
   return finalLayerName;
 };
+
+// Start the initial layer's capabilities fetch when this module loads (~0.5 s before the map asks
+// for it, 2026-11-28); getWMTSLayer then awaits the same promise. Not under vitest (no network).
+if (import.meta.env.MODE !== 'test') {
+  const initial = allConfiguredBackgroundLayers.find(
+    (layer) => layer.layerName === getDefaultBackgroundLayer(),
+  );
+  if (initial?.type === 'WMTS') {
+    fetchCapabilities(initial.provider.capabilitiesUrl).catch(() => {});
+  }
+}
 
 export const backgroundLayerAtom = atom<BackgroundLayerName>(
   getDefaultBackgroundLayer(),
