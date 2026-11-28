@@ -29,6 +29,9 @@ import {
 // https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/
 setWorkerUrl(maplibreWorkerUrl);
 
+const BACKGROUND_SOURCE_OPTIONS = { transition: 0 };
+const BACKGROUND_LAYER_OPTIONS = { preload: 1 };
+
 export const getWMTSLayer = async (
   layerConfig: WMTSBackgroundLayer,
   projection = 'EPSG:25833',
@@ -84,6 +87,9 @@ export const getWMTSLayer = async (
       if (!layerOptions) {
         throw new Error(`Layer ${wmtsLayerName} not found in capabilities`);
       }
+      layerOptions.urls = layerOptions.urls?.map((url) =>
+        url.replace(/^http:\/\//i, 'https://'),
+      );
       const hidpiMatrixSet = hidpi?.matrixSets[layerOptions.matrixSet];
       const hidpiLayer = capabilities.Contents?.Layer?.find(
         (l: { Identifier: string }) => l.Identifier === hidpiLayerName,
@@ -105,9 +111,14 @@ export const getWMTSLayer = async (
       return layerConfig.layerName.startsWith('Nibcache')
         ? new WMTS({
             ...layerOptions,
+            ...BACKGROUND_SOURCE_OPTIONS,
             tileLoadFunction: nibTileLoadFunction,
           })
-        : new WMTS({ ...layerOptions, ...hidpiOptions });
+        : new WMTS({
+            ...layerOptions,
+            ...hidpiOptions,
+            ...BACKGROUND_SOURCE_OPTIONS,
+          });
     };
 
     const mainName = layerConfig.wmtsLayerName ?? layerConfig.layerName;
@@ -121,7 +132,11 @@ export const getWMTSLayer = async (
 
     const id = `bg.${layerConfig.layerName}`;
     if (!above) {
-      return new TileLayer({ source: wmts, properties: { id } });
+      return new TileLayer({
+        ...BACKGROUND_LAYER_OPTIONS,
+        source: wmts,
+        properties: { id },
+      });
     }
 
     // NP cap: main grid up to its top, NP layer above (own ids; resolutions 0.05 % off,
@@ -133,13 +148,25 @@ export const getWMTSLayer = async (
     const seam = wmts.getTileGrid()?.getOrigin(0)[1];
     const capTop = capSource.getTileGrid()?.getOrigin(0)[1];
     if (seam === undefined || capTop === undefined || capTop <= seam) {
-      return new TileLayer({ source: wmts, properties: { id } });
+      return new TileLayer({
+        ...BACKGROUND_LAYER_OPTIONS,
+        source: wmts,
+        properties: { id },
+      });
     }
     const FAR = 1e8;
     return new LayerGroup({
       layers: [
-        new TileLayer({ source: wmts, extent: [-FAR, -FAR, FAR, seam] }),
-        new TileLayer({ source: capSource, extent: [-FAR, seam, FAR, capTop] }),
+        new TileLayer({
+          ...BACKGROUND_LAYER_OPTIONS,
+          source: wmts,
+          extent: [-FAR, -FAR, FAR, seam],
+        }),
+        new TileLayer({
+          ...BACKGROUND_LAYER_OPTIONS,
+          source: capSource,
+          extent: [-FAR, seam, FAR, capTop],
+        }),
       ],
       properties: { id },
     });
@@ -207,9 +234,11 @@ export const getWMSLayer = (layerConfig: WMSBackgroundLayer) => {
   const map = store.get(mapAtom);
   const projection = map.getView().getProjection().getCode();
   const layer = new TileLayer({
+    ...BACKGROUND_LAYER_OPTIONS,
     source: new TileWMS({
       url: layerConfig.url,
       params: { ...layerConfig.props, SRS: projection },
+      ...BACKGROUND_SOURCE_OPTIONS,
     }),
     properties: { id: `bg.${layerConfig.layerName}` },
   });
