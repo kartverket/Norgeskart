@@ -29,8 +29,10 @@ import {
 // https://maplibre.org/maplibre-gl-js/docs/guides/v5-to-v6-migration-guide/
 setWorkerUrl(maplibreWorkerUrl);
 
+// No fade-in: OpenLayers' default 250 ms is added to every tile, even one served in ~20 ms.
 const BACKGROUND_SOURCE_OPTIONS = { transition: 0 };
-const BACKGROUND_LAYER_OPTIONS = { preload: 1 };
+// No preload
+const BACKGROUND_LAYER_OPTIONS = { preload: 0 };
 
 export const getWMTSLayer = async (
   layerConfig: WMTSBackgroundLayer,
