@@ -133,7 +133,7 @@
     "in": "in",
     "makeMap": "Make map",
     "metersAboveSeaLevel": "m.a.s.l.",
-    "metersAboveSeaLevelTooltip": "Meters above sealevel, estimated using interpolation",
+    "estimatedByInterpolation": "estimated using interpolation",
     "municipality": "Municipality",
     "placeinfo": "Facts about placename",
     "propertyInfo": "Property information",

@@ -138,7 +138,7 @@
     "in": "i",
     "makeMap": "Lag turkart",
     "metersAboveSeaLevel": "moh",
-    "metersAboveSeaLevelTooltip": "Meter over havet, estimert ved interpolasjon",
+    "estimatedByInterpolation": "estimert ved interpolasjon",
     "municipality": "Kommune",
     "placeinfo": "Stedsnavnfakta",
     "propertyInfo": "Eiendomsinformasjon",
