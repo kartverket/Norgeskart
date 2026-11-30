@@ -92,7 +92,11 @@ export const CoordinateInfo = ({ lat, lon, inputCRS }: CoordinateInfoProps) => {
         />
       </HStack>
 
-      <Alert status="info" display={{ base: 'none', lg: 'flex' }}>
+      <Alert
+        status="info"
+        display={{ base: 'none', lg: 'flex' }}
+        alignItems="center"
+      >
         {t('map.settings.layers.projection.popover.body')}
       </Alert>
 

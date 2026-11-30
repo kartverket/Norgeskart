@@ -301,7 +301,7 @@
           "lockedByLayer": "Projection is locked to Web Mercator by nautical background map",
           "popover": {
             "title": "Coordinate refereance system",
-            "body": "Select a coordinate refereance system to use. Different systems are accurate in different parts of the country. We recomend using UTM 33 if you are unsure."
+            "body": "Accuracy varies between coordinate reference systems. Select UTM 33 if you are unsure."
           },
           "showAllProjections": "Show more coordinatesystems"
         },
