@@ -70,8 +70,8 @@ export const InfoBoxElevationContent = ({
   if (status === 'success' && elevationData) {
     return (
       <Text fontSize="sm">
-        {t('infoBox.heightEstimatedByInterpolation')}{' '}
-        {numericValue.toFixed(1)} {t('infoBox.metersAboveSeaLevel')},{' '}
+        {t('infoBox.heightEstimatedByInterpolation')} {numericValue.toFixed(1)}{' '}
+        {t('infoBox.metersAboveSeaLevel')},{' '}
         {t('infoBox.estimatedByInterpolation')}
       </Text>
     );
