@@ -306,7 +306,7 @@
           "lockedByLayer": "Projeksjon er låst til Webmercator av nautisk bakgrunnskart",
           "popover": {
             "title": "Koordinatreferansesystem",
-            "body": "Nøyaktigheita varierer mellom koordinatsystem. Vel UTM 33 om du er usikker."
+            "body": "Koordinatsystem har ulik nøyaktigheit i ulike delar av landet. Vel UTM 33 om du er usikker."
           },
           "showAllProjections": "Vis fleire koordinatsystem"
         },
