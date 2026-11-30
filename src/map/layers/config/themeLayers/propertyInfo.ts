@@ -25,6 +25,29 @@ export const propertyInfoConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
+      id: 'bopliktomraade',
+      name: {
+        nb: 'Bopliktområder',
+        nn: 'Buplikttområde',
+        en: 'Residency requirement areas',
+      },
+      // OGC API Features; 43 items, so one request with a high limit is enough
+      type: 'geojson',
+      geojsonUrl:
+        'https://prodtest.inndelinger.api.kartverket.no/v1/collections/bopliktomraade/items?f=json&limit=1000',
+      ogcApiUrl: 'https://prodtest.inndelinger.api.kartverket.no/v1',
+      ogcCollection: 'bopliktomraade',
+      categoryId: 'propertyInfo',
+      groupid: 30,
+      queryable: true,
+      noLegend: true,
+      // Fallback until the OGC API style is loaded (or if it fails)
+      style: {
+        fill: { color: 'rgba(29, 78, 137, 0.12)' },
+        stroke: { color: '#1D4E89', width: 2 },
+      },
+    },
+    {
       id: 'addresses',
       name: {
         nb: 'Adresser',

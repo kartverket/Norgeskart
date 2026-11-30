@@ -432,6 +432,21 @@ export const fetchLayerFeatureInfo = async (
   };
 };
 
+// Kartverket name lists ([{navn, rekkefolge}], e.g. kommunenavn) read as plain names
+const stringifyObjectValue = (value: object): string => {
+  if (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every((v) => v && typeof v === 'object' && 'navn' in v)
+  ) {
+    return [...value]
+      .sort((a, b) => (a.rekkefolge ?? 0) - (b.rekkefolge ?? 0))
+      .map((v) => String(v.navn))
+      .join(', ');
+  }
+  return JSON.stringify(value);
+};
+
 export const getVectorFeaturesAtPixel = (
   map: Map,
   pixel: [number, number],
@@ -483,7 +498,7 @@ export const getVectorFeaturesAtPixel = (
             if (value === null || value === undefined) {
               continue;
             } else if (typeof value === 'object') {
-              featureInfo.properties[key] = JSON.stringify(value);
+              featureInfo.properties[key] = stringifyObjectValue(value);
             } else {
               featureInfo.properties[key] = value;
             }

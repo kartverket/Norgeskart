@@ -60,6 +60,10 @@ export interface ThemeLayerDefinition {
   type?: 'wms' | 'geojson';
   wmsUrl?: string;
   geojsonUrl?: string;
+  // OGC API Styles: when set, the collection's default (or ogcStyleId) MapLibre style replaces `style`
+  ogcApiUrl?: string;
+  ogcCollection?: string;
+  ogcStyleId?: string;
   sourceEpsg?: string;
   style?: ThemeLayerStyle;
   legendUrl?: string;

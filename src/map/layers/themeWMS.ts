@@ -64,7 +64,8 @@ type StedsnavnLayerName =
   | 'collectiveDecision3MonthsPlaceNames'
   | 'collectiveDecision1MonthPlaceNames';
 
-type PropertyLayerName = 'adresses' | 'buildings' | 'parcels';
+type PropertyLayerName =
+  'adresses' | 'buildings' | 'parcels' | 'bopliktomraade';
 type OutdoorsLifeLayerName =
   | 'hikingTrails'
   | 'skiingTrails'
