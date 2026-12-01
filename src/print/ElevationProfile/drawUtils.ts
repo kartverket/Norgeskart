@@ -1,14 +1,21 @@
 import { getDefaultStore } from 'jotai';
 import { Feature } from 'ol';
+import type MapBrowserEvent from 'ol/MapBrowserEvent';
 import { LineString } from 'ol/geom';
 import Draw, { DrawEvent } from 'ol/interaction/Draw';
 import VectorLayer from 'ol/layer/Vector';
+import Overlay from 'ol/Overlay';
 import { Vector } from 'ol/source';
 import { Stroke, Style } from 'ol/style';
+import i18n from '../../i18n';
 import { mapAtom } from '../../map/atoms';
 import { profileLineAtom } from './atoms';
 
 const ELEVATION_LAYER_ID = 'elevationProfileDrawLayer';
+let instructionCleanup: (() => void) | null = null;
+let instructionController: {
+  setAvailable: (available: boolean) => void;
+} | null = null;
 
 export const addFeatureToLayer = (geometry: Feature) => {
   const store = getDefaultStore();
@@ -39,6 +46,7 @@ export const clearDrawLayer = () => {
 export const addDrawInteractionToMap = (onDrawEnd: () => void) => {
   const store = getDefaultStore();
   const map = store.get(mapAtom);
+  instructionCleanup?.();
 
   const drawLayer = new VectorLayer({
     source: new Vector(),
@@ -61,8 +69,67 @@ export const addDrawInteractionToMap = (onDrawEnd: () => void) => {
     }),
   );
 
+  const instructionElement = document.createElement('div');
+  instructionElement.classList.add(
+    'ol-tooltip',
+    'ol-tooltip-measure',
+    'ol-tooltip-cursor',
+  );
+  instructionElement.style.display = 'none';
+  const instructionOverlay = new Overlay({
+    element: instructionElement,
+    offset: [0, -15],
+    positioning: 'bottom-center',
+    stopEvent: false,
+  });
+  map.addOverlay(instructionOverlay);
+
+  const setInstruction = (drawing: boolean) => {
+    instructionElement.textContent = i18n.t(
+      drawing
+        ? 'measure.finishInstruction'
+        : 'measure.startInstruction',
+    );
+  };
+  setInstruction(false);
+  let instructionAvailable = true;
+
+  const handlePointerMove = (event: MapBrowserEvent) => {
+    if (event.dragging || !instructionAvailable) return;
+    instructionElement.style.display = '';
+    instructionOverlay.setPosition(event.coordinate);
+  };
+  const handlePointerLeave = () => {
+    instructionElement.style.display = 'none';
+  };
+  const viewport = map.getViewport();
+  map.on('pointermove', handlePointerMove);
+  viewport?.addEventListener('pointerleave', handlePointerLeave);
+
+  const cleanupInstruction = () => {
+    map.un('pointermove', handlePointerMove);
+    viewport?.removeEventListener('pointerleave', handlePointerLeave);
+    map.removeOverlay(instructionOverlay);
+    instructionElement.remove();
+    instructionController = null;
+    if (instructionCleanup === cleanupInstruction) {
+      instructionCleanup = null;
+    }
+  };
+  instructionCleanup = cleanupInstruction;
+  instructionController = {
+    setAvailable: (available) => {
+      instructionAvailable = available;
+      if (!available) {
+        instructionElement.style.display = 'none';
+      }
+    },
+  };
+
   drawInteraction.on('drawstart', () => {
     drawLayer.getSource()?.clear();
+    instructionAvailable = true;
+    setInstruction(true);
   });
 
   const onNewFeature = (feature: Feature) => {
@@ -74,6 +141,8 @@ export const addDrawInteractionToMap = (onDrawEnd: () => void) => {
   };
 
   drawInteraction.on('drawend', (e: DrawEvent) => {
+    instructionController?.setAvailable(false);
+    setInstruction(false);
     const feature = e.feature;
     onNewFeature(feature);
   });
@@ -89,6 +158,7 @@ export const addDrawInteractionToMap = (onDrawEnd: () => void) => {
 export const removeDrawInteractionFromMap = () => {
   const store = getDefaultStore();
   const map = store.get(mapAtom);
+  instructionCleanup?.();
 
   const drawLayer = map
     .getLayers()
@@ -128,4 +198,5 @@ export const enableDrawInteraction = () => {
     .getArray()
     .find((interaction) => interaction instanceof Draw) as Draw | undefined;
   drawInteraction?.setActive(true);
+  instructionController?.setAvailable(true);
 };
