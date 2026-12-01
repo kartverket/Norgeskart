@@ -5,7 +5,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Click the ruler in the menu at the bottom right. Choose whether you want to measure a line or an area. Click once to create a corner point. Double-click to finish."
+        "text": "Click the ruler in the left side panel. Then choose whether you want to measure a length or an area. Then click once to start the measurement, and twice to finish."
       }
     ]
   },
@@ -21,10 +21,9 @@
       {
         "type": "list",
         "items": [
-          "Click the mouse pointer button in the top right of the drawing tool.",
-          "Click the object you want to delete.",
-          "When the object becomes dashed or gets a black outline, it is selected.",
-          "Click the trash can icon to delete the object."
+          "Click the «edit» button in the drawing tool.",
+          "Select the object you want to delete by clicking on it.",
+          "Finally, click «delete selected»."
         ]
       }
     ]
@@ -35,15 +34,7 @@
     "content": [
       {
         "type": "text",
-        "text": "The elevation profile tool is available under “Create map” in the main menu."
-      },
-      {
-        "type": "list",
-        "items": [
-          "Select “Create map”.",
-          "Click a starting point in the map.",
-          "Click where you want the measurement to end."
-        ]
+        "text": "You can find the «elevation profile» option in the left side menu. Click on the map to select a starting point, then double-click to finish."
       }
     ]
   },
@@ -160,7 +151,7 @@
       {
         "type": "list",
         "items": [
-          "Click “Share” in the menu.",
+          "Click «Copy URL» in the side menu.",
           "A unique URL will be generated automatically.",
           "The link contains your current map view and can be shared with others."
         ]
@@ -178,9 +169,9 @@
       {
         "type": "list",
         "items": [
-          "Click the save icon at the bottom of the drawing menu.",
-          "A unique URL will be generated.",
-          "Share the map using “Share” in the menu or copy the URL from the search field."
+          "Click «save drawing» at the bottom of the drawing menu.",
+          "A unique URL is generated.",
+          "Share the map using the «copy URL» button in the side menu or copy the URL from the search field."
         ]
       }
     ]
@@ -197,14 +188,14 @@
         "type": "list",
         "items": [
           "Select “Create map”.",
-          "Choose the desired format under “Extent”."
+          "Choose the desired format in the box at the top of the menu."
         ]
       }
     ]
   },
   {
     "category": "sharing",
-    "title": "Where can I create an emergency poster?",
+    "title": "Can I create an emergency poster?",
     "content": [
       {
         "type": "text",
@@ -227,7 +218,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Click the map icon in the bottom-right corner. Here you can choose between different basemaps."
+        "text": "Click the map icon in the bottom-left corner. Here you can choose between different basemaps. On mobile devices, you can find the map icon at the top left of the page."
       }
     ]
   },
@@ -237,7 +228,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Yes, you can. Click the location icon in the side menu in the bottom-right corner. You will then be taken to your current location."
+        "text": "Yes, you can. Click the location icon in the bottom-right corner. You will then be taken to your current location."
       }
     ]
   },
@@ -247,7 +238,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Unfortunately, there is currently no good interactive legend for the basemaps. We will work to make this available in the future. When a thematic map is activated, you can display the legend by clicking «Legend» in the bottom-right corner. On mobile, you can activate the legend by clicking the info icon in the side menu."
+        "text": "Unfortunately, there is currently no good interactive legend for the basemaps. We will work to make this available in the future. When a thematic map is activated, you can display the legend by clicking «show legend» at the top of the menu."
       }
     ]
   },
@@ -263,21 +254,11 @@
   },
   {
     "category": "map",
-    "title": "How do I activate full screen mode?",
+    "title": "Can I activate full screen mode?",
     "content": [
       {
         "type": "text",
-        "text": "The toolbar in the lower-right corner of the map includes several functions such as zoom, rotation, location and full screen mode."
-      }
-    ]
-  },
-  {
-    "category": "map",
-    "title": "Hide the menu with the keyboard",
-    "content": [
-      {
-        "type": "text",
-        "text": "You can hide and show the menu by pressing the 'U' key on your keyboard."
+        "text": "No, this is not possible in the current version."
       }
     ]
   },
@@ -287,7 +268,11 @@
     "content": [
       {
         "type": "text",
-        "text": "If you are using a PC or tablet, you can select the desired scale along the green bar at the bottom of the page. The selected scale is adjusted to the nearest available zoom level on the map. The actual scale may therefore differ slightly."
+        "text": "No, you cannot select a specific scale in Norgeskart. The map view automatically adapts to the screen size and resolution as you zoom in and out. Therefore, the map will not necessarily be displayed at traditional, fixed scales."
+      },
+      {
+        "type": "text",
+        "text": "To get an indication of distances and proportions, you can use the scale bar displayed on the map. It updates automatically as you zoom and always shows the correct distance for the current map view."
       }
     ]
   },
@@ -316,7 +301,7 @@
     "content": [
       {
         "type": "text",
-        "text": "The basemap itself is made up of image tiles and is therefore static. You can add thematic data by selecting «layers» from the menu."
+        "text": "The basemap itself is made up of image tiles and is therefore static. You can add thematic data by selecting «map details» from the menu."
       }
     ]
   },
@@ -326,7 +311,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Under thematic maps, you can find property-related themes that can be added to the map. Clicking on the map will open an information box. Click «Property information» for details about the property. If you want more details, you can click «View more» to be taken directly to the Property Register."
+        "text": "Under Map details, you can find property-related themes that can be added to the map. You can also find information about a property by clicking on the map. This displays basic information, as well as a link to the Property Register for more details."
       }
     ]
   },
