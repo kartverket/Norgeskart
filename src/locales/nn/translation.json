@@ -138,7 +138,7 @@
     "in": "i",
     "makeMap": "Lag turkart",
     "metersAboveSeaLevel": "moh.",
-    "metersAboveSeaLevelTooltip": "Meter over havet, estimert ved interpolasjon",
+    "estimatedByInterpolation": "estimert ved interpolasjon",
     "municipality": "Kommune",
     "placeInfo": "Sjå fakta om stadnamnet",
     "propertyInfo": "Sjå eigedomsinformasjon",
@@ -306,7 +306,7 @@
           "lockedByLayer": "Projeksjon er låst til Webmercator av nautisk bakgrunnskart",
           "popover": {
             "title": "Koordinatreferansesystem",
-            "body": "Vel eit koordinatreferansesystem. Dei har ulik nøyaktigheit i ulike delar av landet. Me tilrår at du nyttar UTM 33 om du ikkje er sikker."
+            "body": "Koordinatsystem har ulik nøyaktigheit i ulike delar av landet. Vel UTM 33 om du er usikker."
           },
           "showAllProjections": "Vis fleire koordinatsystem"
         },

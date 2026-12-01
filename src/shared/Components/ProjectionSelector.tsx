@@ -1,4 +1,5 @@
 import {
+  Box,
   createListCollection,
   HStack,
   SelectContent,
@@ -49,6 +50,8 @@ export interface ProjectionSelectorProps {
   textColor: 'white' | 'black' | 'green.700';
   hideBorders?: boolean;
   showAllProjections?: boolean;
+  showInfoPopover?: boolean;
+  showInfoPopoverOnMobileOnly?: boolean;
   disabled?: boolean;
   disabledReason?: string;
 }
@@ -113,7 +116,14 @@ export const ProjectionSelector = (props: ProjectionSelectorProps) => {
             ))}
           </SelectContent>
         </SelectRoot>
-        <ProjectionPopover />
+        {props.showInfoPopover !== false &&
+          (props.showInfoPopoverOnMobileOnly ? (
+            <Box display={{ base: 'block', lg: 'none' }}>
+              <ProjectionPopover />
+            </Box>
+          ) : (
+            <ProjectionPopover />
+          ))}
       </HStack>
     </VStack>
   );
