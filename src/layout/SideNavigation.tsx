@@ -106,8 +106,16 @@ export const SideNavigation = ({
   ];
 
   return (
-    <Box height="100%" bg="white" display="flex" flexDirection="column">
-      <VStack gap={0} alignItems="center" pt={3}>
+    <Box
+      height="100%"
+      minHeight={0}
+      bg="white"
+      display="flex"
+      flexDirection="column"
+      overflowX="hidden"
+      overflowY="auto"
+    >
+      <VStack gap={0} alignItems="center" pt={3} flexShrink={0}>
         <Box mt={isMinimized ? 0 : 2}>
           <NavigationButton
             icon={isMinimized ? 'chevron_right' : 'chevron_left'}
@@ -117,7 +125,7 @@ export const SideNavigation = ({
           />
         </Box>
         <Separator width="100%" my={isMinimized ? 1 : 3} />
-        <VStack width="100%" gap={isMinimized ? 4 : 6}>
+        <VStack width="100%" gap={4}>
           {navigationItems.slice(0, 2).map((item) => (
             <NavigationButton
               key={item.label}
@@ -136,7 +144,7 @@ export const SideNavigation = ({
           <LanguageSwitcher variant="text" compact isMinimized={isMinimized} />
         </VStack>
       </VStack>
-      <Box mt="auto" mb={3} alignSelf="center">
+      <Box mt="auto" mb={1} pt={3} alignSelf="center" flexShrink={0}>
         <Link href="/" aria-label="Kartverket">
           <Logo
             variant={isMinimized ? 'symbol' : 'vertical'}
