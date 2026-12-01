@@ -15,10 +15,10 @@ import i18n from '../i18n';
 import { distanceUnitAtom, type DistanceUnit } from '../settings/draw/atoms';
 import { formatArea, formatDistance } from '../shared/utils/stringUtils';
 
-const instructionCleanupByMap = new WeakMap<Map, () => void>();
+let instructionCleanup: (() => void) | null = null;
 
 export const removeMeasureInteractionsFromMap = (map: Map) => {
-  instructionCleanupByMap.get(map)?.();
+  instructionCleanup?.();
   map
     .getInteractions()
     .getArray()
@@ -136,11 +136,11 @@ export const addMeasureInteractionToMap = (
     viewport?.removeEventListener('pointerleave', handlePointerLeave);
     map.removeOverlay(instructionOverlay);
     instructionElement.remove();
-    if (instructionCleanupByMap.get(map) === cleanupInstruction) {
-      instructionCleanupByMap.delete(map);
+    if (instructionCleanup === cleanupInstruction) {
+      instructionCleanup = null;
     }
   };
-  instructionCleanupByMap.set(map, cleanupInstruction);
+  instructionCleanup = cleanupInstruction;
   draw.on('drawstart', () => setInstruction(true));
   draw.on('drawend', () => setInstruction(false));
 
