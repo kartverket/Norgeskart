@@ -133,7 +133,7 @@
     "in": "in",
     "makeMap": "Make map",
     "metersAboveSeaLevel": "m.a.s.l.",
-    "metersAboveSeaLevelTooltip": "Meters above sealevel, estimated using interpolation",
+    "estimatedByInterpolation": "estimated using interpolation",
     "municipality": "Municipality",
     "placeinfo": "Facts about placename",
     "propertyInfo": "Property information",
@@ -301,7 +301,7 @@
           "lockedByLayer": "Projection is locked to Web Mercator by nautical background map",
           "popover": {
             "title": "Coordinate refereance system",
-            "body": "Select a coordinate refereance system to use. Different systems are accurate in different parts of the country. We recomend using UTM 33 if you are unsure."
+            "body": "Coordinate reference systems have varying accuracy in different parts of the country. Select UTM 33 if you are unsure."
           },
           "showAllProjections": "Show more coordinatesystems"
         },

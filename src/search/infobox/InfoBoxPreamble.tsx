@@ -1,12 +1,4 @@
-import {
-  Box,
-  HStack,
-  Icon,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  Text,
-} from '@kvib/react';
+import { Box, Text } from '@kvib/react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { getInputCRS } from '../../shared/utils/crsUtils';
@@ -77,22 +69,11 @@ export const InfoBoxElevationContent = ({
 
   if (status === 'success' && elevationData) {
     return (
-      <HStack>
-        <Text fontSize="sm">
-          {t('infoBox.heightEstimatedByInterpolation')}{' '}
-          {numericValue.toFixed(1)} {t('infoBox.metersAboveSeaLevel')}
-        </Text>
-        <Popover>
-          <PopoverTrigger cursor="pointer">
-            <Icon icon={'info'} />
-          </PopoverTrigger>
-          <PopoverContent>
-            <Box p={2}>
-              <Text>{t('infoBox.metersAboveSeaLevelTooltip')}</Text>
-            </Box>
-          </PopoverContent>
-        </Popover>
-      </HStack>
+      <Text fontSize="sm">
+        {t('infoBox.heightEstimatedByInterpolation')} {numericValue.toFixed(1)}{' '}
+        {t('infoBox.metersAboveSeaLevel')},{' '}
+        {t('infoBox.estimatedByInterpolation')}
+      </Text>
     );
   }
   return null;
