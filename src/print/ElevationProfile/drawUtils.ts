@@ -1,9 +1,9 @@
 import { getDefaultStore } from 'jotai';
 import { Feature } from 'ol';
-import type MapBrowserEvent from 'ol/MapBrowserEvent';
 import { LineString } from 'ol/geom';
 import Draw, { DrawEvent } from 'ol/interaction/Draw';
 import VectorLayer from 'ol/layer/Vector';
+import type MapBrowserEvent from 'ol/MapBrowserEvent';
 import Overlay from 'ol/Overlay';
 import { Vector } from 'ol/source';
 import { Stroke, Style } from 'ol/style';
@@ -86,9 +86,7 @@ export const addDrawInteractionToMap = (onDrawEnd: () => void) => {
 
   const setInstruction = (drawing: boolean) => {
     instructionElement.textContent = i18n.t(
-      drawing
-        ? 'measure.finishInstruction'
-        : 'measure.startInstruction',
+      drawing ? 'measure.finishInstruction' : 'measure.startInstruction',
     );
   };
   setInstruction(false);
