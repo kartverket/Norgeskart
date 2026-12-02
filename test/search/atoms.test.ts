@@ -40,6 +40,21 @@ describe('getInitialSelectedResult', () => {
     }
   });
 
+  it('uses WGS84 for degree coordinates with a projected map projection', () => {
+    window.history.replaceState(
+      {},
+      '',
+      '/?markerLat=69.691751&markerLon=30.460494&projection=EPSG:25833',
+    );
+
+    const result = getInitialSelectedResult();
+
+    expect(result?.type).toBe('Coordinate');
+    if (result?.type === 'Coordinate') {
+      expect(result.coordinate.projection).toBe('EPSG:4326');
+    }
+  });
+
   it('respects an explicit geographic marker projection', () => {
     window.history.replaceState(
       {},

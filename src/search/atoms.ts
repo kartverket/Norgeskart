@@ -232,11 +232,16 @@ export const getInitialSelectedResult = (): SearchResult | null => {
     const parsedLon = parseFloat(lon);
     const parsedLat = parseFloat(lat);
     if (!Number.isNaN(parsedLon) && !Number.isNaN(parsedLat)) {
+      const isGeographicProjection =
+        projection === 'EPSG:4326' ||
+        projection === 'EPSG:4258' ||
+        projection === 'EPSG:4230';
+      const isDegreeRange =
+        Math.abs(parsedLat) <= 90 && Math.abs(parsedLon) <= 180;
       const markerProjection =
-        projection ??
-        (Math.abs(parsedLat) <= 90 && Math.abs(parsedLon) <= 180
+        !isGeographicProjection && isDegreeRange
           ? 'EPSG:4326'
-          : DEFAULT_PROJECTION);
+          : (projection ?? DEFAULT_PROJECTION);
       const parsedCoordinate: ParsedCoordinate = {
         lat: parsedLat,
         lon: parsedLon,
