@@ -77,6 +77,7 @@ export const updateSearchMarkers = (
   markerLayer.setSource(clusterSource);
 
   markerLayer.setStyle((feature) => clusterStyle(feature, hoveredResult));
+  map.set('markerResultClickHandler', onResultClick);
 
   markerSource.clear();
 
@@ -126,10 +127,13 @@ export const updateSearchMarkers = (
           return;
         }
 
+        const resultClickHandler = map.get('markerResultClickHandler') as (
+          result: SearchResult,
+        ) => void;
         if (featuresAtPixel.length === 1) {
-          handleMarkerClick(featuresAtPixel[0], onResultClick);
+          handleMarkerClick(featuresAtPixel[0], resultClickHandler);
         } else {
-          handleClusterClick(featuresAtPixel, map, onResultClick);
+          handleClusterClick(featuresAtPixel, map, resultClickHandler);
         }
       });
     });
