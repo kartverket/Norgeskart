@@ -47,5 +47,22 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
     },
+    {
+      id: 'snowAvalancheSusceptibility',
+      name: {
+        nb: 'Aktsomhet for snøskred',
+        nn: 'Aktsemd for snøskred',
+        en: 'Snow avalanche susceptibility',
+      },
+      layers:
+        'Dekningskart,Skog_med_betydning_for_snoskredfare,S2_snoskred_m_skogeffekt_Aktsomhetsomrade,S2_snoskred_u_skogeffekt_Aktsomhetsomrade,S3_snoskred_Aktsomhetsomrade,PotensieltSkredfareOmr',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/SnoskredAktsomhet/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
   ],
 };
