@@ -31,6 +31,22 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       useLegendGraphic: true,
     },
     {
+      id: 'lakeDatabase',
+      name: {
+        nb: 'Innsjødatabase',
+        nn: 'Innsjødatabase',
+        en: 'Lake database',
+      },
+      layers: 'Innsjodatabase',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/Innsjodatabase2/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
       id: 'hikingTrails',
       name: {
         nb: 'Fotruter',
