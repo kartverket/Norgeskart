@@ -96,5 +96,36 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
     },
+    {
+      id: 'radonSusceptibility',
+      name: {
+        nb: 'Radonaktsomhet',
+        nn: 'Radonaktsemd',
+        en: 'Radon susceptibility',
+      },
+      layers: 'Radon_aktsomhet',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl: 'https://geo.ngu.no/mapserver/RadonUranAktsomhetWMS',
+      queryable: true,
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'uraniumSusceptibility',
+      name: {
+        nb: 'Uranaktsomhet',
+        nn: 'Uranaktsemd',
+        en: 'Uranium susceptibility',
+      },
+      layers:
+        'Uran_aktsomhet_ingen_data,Uran_aktsomhet_modellert,Uran_aktsomhet_malt',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl: 'https://geo.ngu.no/mapserver/RadonUranAktsomhetWMS',
+      queryable: true,
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
   ],
 };

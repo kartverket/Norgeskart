@@ -98,6 +98,8 @@ type ConfigThemeLayerName =
   | 'snowAvalancheSusceptibility'
   | 'floodSusceptibilityAreas'
   | 'rockfallSusceptibilityAreas'
+  | 'radonSusceptibility'
+  | 'uraniumSusceptibility'
   | 'historicalRoute'
   | 'coastalTrail'
   | 'culturalTrail'
