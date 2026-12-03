@@ -6,15 +6,14 @@ export const tilgjengelighetConfig: ThemeLayerConfig = {
       id: 'tilgjengelighet',
       groupid: 11,
       name: {
-        nb: 'Tilgjengelighet',
-        nn: 'Tilgjengelegheit',
-        en: 'Accessibility',
+        nb: 'Tilgjengelighet og universell utforming',
+        nn: 'Tilgjengelegheit og universell utforming',
+        en: 'Accessibility and universal design',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.tilgjengelighet3',
       infoFormat: 'application/vnd.ogc.gml',
       featureInfoImageBaseUrl:
         'https://data.kartverket.no/tilgjengelighet/tilgjengelighet',
-      parentId: 'outdoorRecreation',
       featureInfoFields: [
         {
           name: 'tilgjengvurderingrulleauto',
