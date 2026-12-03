@@ -77,6 +77,7 @@ type OutdoorsLifeLayerName =
 type FactsLayerName = 'osloMarkaBorder';
 
 type SjoLayerName =
+  | 'sjoAnkerplasser'
   | 'sjoFartsgrenserFritidsfartoy'
   | 'sjoVrakOgHefter'
   | 'sjoDybdedatakvalitetSjokart'
