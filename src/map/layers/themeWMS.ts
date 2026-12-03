@@ -68,6 +68,7 @@ type PropertyLayerName = 'adresses' | 'buildings' | 'parcels';
 type OutdoorsLifeLayerName =
   | 'protectedAreas'
   | 'lakeDatabase'
+  | 'stateSecuredOutdoorAreas'
   | 'hikingTrails'
   | 'skiingTrails'
   | 'routeInfoPoints'
@@ -130,6 +131,7 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'parcels',
   'protectedAreas',
   'lakeDatabase',
+  'stateSecuredOutdoorAreas',
   'hikingTrails',
   'skiingTrails',
   'routeInfoPoints',

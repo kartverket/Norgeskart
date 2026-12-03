@@ -47,6 +47,22 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       useLegendGraphic: true,
     },
     {
+      id: 'stateSecuredOutdoorAreas',
+      name: {
+        nb: 'Statlig sikra friluftsområder',
+        nn: 'Statleg sikra friluftslivsområde',
+        en: 'State-secured outdoor recreation areas',
+      },
+      layers: 'friluftsliv_statlig_sikra',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/friluftsliv_statlig_sikra/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
       id: 'hikingTrails',
       name: {
         nb: 'Fotruter',
