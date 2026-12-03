@@ -3,16 +3,11 @@ import { ThemeLayerName } from '../../../map/layers/themeWMS';
 export type Theme = {
   name: string;
   heading: string;
-  subThemes: SubTheme[];
+  subThemes: Theme[];
   directLayers: ThemeLayer[];
 };
 
-export type SubTheme = {
-  name: string;
-  heading: string;
-  layers: ThemeLayer[];
-  disableToggleAll?: boolean;
-};
+export type SubTheme = Theme;
 
 export type ThemeLayer = {
   name: ThemeLayerName;

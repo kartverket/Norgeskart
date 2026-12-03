@@ -8,9 +8,9 @@ export const borderConfig: ThemeLayerConfig = {
       id: 'borders',
       groupid: 3,
       name: {
-        nb: 'Grenser',
-        nn: 'Grenser',
-        en: 'Borders',
+        nb: 'Grenser, stedsnavn og historiske kart',
+        nn: 'Grenser, stadnamn og historiske kart',
+        en: 'Borders, place names and historical maps',
       },
     },
     {
@@ -47,7 +47,7 @@ export const borderConfig: ThemeLayerConfig = {
         en: 'Oslo Marka border',
       },
       layers: 'Markagrensen',
-      categoryId: 'borders',
+      categoryId: 'outdoorRecreation',
       wmsUrl: env.layerProviderParameters.geoNorgeWMS.baseUrl + '.markagrensen',
       groupid: 3,
       legacyId: 'norgeskart.1026',

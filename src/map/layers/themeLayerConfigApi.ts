@@ -6,6 +6,7 @@ import { historicalMapsConfig } from './config/themeLayers/historicalMaps';
 import { outdoorRecreationLayerConfig } from './config/themeLayers/outdoorRecreation';
 import { placeNamesConfig } from './config/themeLayers/placeNames';
 import { propertyInfoConfig } from './config/themeLayers/propertyInfo';
+import { riskAndPreparednessConfig } from './config/themeLayers/riskAndPreparedness';
 import { sjoConfig } from './config/themeLayers/sjo';
 import { tilgjengelighetConfig } from './config/themeLayers/tilgjengelighet';
 import { topoQgisConfig } from './config/themeLayers/topoQgis';
@@ -98,11 +99,12 @@ const getThemeLayerConfig = () => {
     propertyInfoConfig,
     outdoorRecreationLayerConfig,
     sjoConfig,
+    riskAndPreparednessConfig,
+    fastmerkerLayerConfig,
     borderConfig,
+    placeNamesConfig,
     historicalMapsConfig,
     tilgjengelighetConfig,
-    placeNamesConfig,
-    fastmerkerLayerConfig,
     dekningConfig,
     ...(getEnv().layerProviderParameters.topoRgis.fargeUrl
       ? [topoQgisConfig, topoQgisGraaConfig, topoQgisForenkletConfig]

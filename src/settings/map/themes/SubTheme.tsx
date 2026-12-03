@@ -35,25 +35,31 @@ export const SubThemeSection = ({
   const { t } = useTranslation();
   const id = useId();
   const [isOpen, setIsOpen] = useState(defaultOpen);
-  const subthemeLayerNames = subTheme.layers.map((layer) => layer.name);
+  const getThemeLayers = (theme: SubTheme): ThemeLayer[] => [
+    ...theme.directLayers,
+    ...theme.subThemes.flatMap(getThemeLayers),
+  ];
+  const themeLayers = getThemeLayers(subTheme);
+  const subthemeLayerNames = themeLayers.map((layer) => layer.name);
   const activeCount = activeLayerSet.size;
 
   const activeInSubTheme = Array.from(activeLayerSet.values()).filter(
-    (layerName) => subTheme.layers.some((layer) => layer.name === layerName),
+    (layerName) => themeLayers.some((layer) => layer.name === layerName),
   ).length;
-  const totalInSubTheme = subTheme.layers.length;
+  const totalInSubTheme = themeLayers.length;
   const isLayerChecked = (layerName: ThemeLayerName) =>
     activeLayerSet.has(layerName);
 
   return (
     <Box key={subTheme.name} marginBottom={2}>
-      {subTheme.layers.length == 1 ? (
+      {subTheme.subThemes.length === 0 &&
+      subTheme.directLayers.length === 1 ? (
         <LayerLine
           toggleLayer={toggleLayer}
-          layer={subTheme.layers[0]}
-          checked={isLayerChecked(subTheme.layers[0].name)}
+          layer={subTheme.directLayers[0]}
+          checked={isLayerChecked(subTheme.directLayers[0].name)}
           disabled={
-            !isLayerChecked(subTheme.layers[0].name) &&
+            !isLayerChecked(subTheme.directLayers[0].name) &&
             activeCount >= WARNING_THRESHOLD
           }
         />
@@ -69,7 +75,7 @@ export const SubThemeSection = ({
                 {subTheme.heading}
               </Heading>
               <Flex>
-                {subTheme.disableToggleAll || totalInSubTheme === 1 ? null : (
+                {totalInSubTheme <= 1 ? null : (
                   <Tooltip
                     content={
                       activeInSubTheme === totalInSubTheme
@@ -111,8 +117,16 @@ export const SubThemeSection = ({
             </Flex>
           </CollapsibleTrigger>
           <CollapsibleContent>
-            {subTheme.layers.map((layer) => (
+            {subTheme.subThemes.map((childTheme) => (
+              <SubThemeSection
+                key={childTheme.name}
+                subTheme={childTheme}
+                toggleLayer={toggleLayer}
+              />
+            ))}
+            {subTheme.directLayers.map((layer) => (
               <LayerLine
+                key={layer.name}
                 toggleLayer={toggleLayer}
                 layer={layer}
                 checked={isLayerChecked(layer.name)}

@@ -14,6 +14,7 @@ export const tilgjengelighetConfig: ThemeLayerConfig = {
       infoFormat: 'application/vnd.ogc.gml',
       featureInfoImageBaseUrl:
         'https://data.kartverket.no/tilgjengelighet/tilgjengelighet',
+      parentId: 'outdoorRecreation',
       featureInfoFields: [
         {
           name: 'tilgjengvurderingrulleauto',

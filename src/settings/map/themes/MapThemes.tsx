@@ -35,7 +35,7 @@ import {
 } from '../../../map/layers/themeLayers';
 import { ThemeLayerName } from '../../../map/layers/themeWMS';
 import { LayerLine, SubThemeSection } from './SubTheme';
-import { SubTheme, Theme } from './types';
+import { Theme } from './types';
 
 export const MapThemesHeader = () => {
   const { t } = useTranslation();
@@ -105,71 +105,50 @@ export const MapThemes = () => {
   const configThemeLayers = useMemo((): Theme[] => {
     const currentLang = i18n.language as 'nb' | 'nn' | 'en';
     const mainCategories = getMainCategories(themeLayerConfig);
-    const result: Theme[] = [];
-
-    mainCategories.forEach((mainCategory) => {
-      const subcategories = getSubcategories(themeLayerConfig, mainCategory.id);
+    const createTheme = (
+      category: (typeof themeLayerConfig.categories)[number],
+    ): Theme => {
+      const subcategories = getSubcategories(themeLayerConfig, category.id);
       const directLayers = getDirectLayersForCategory(
         themeLayerConfig,
-        mainCategory.id,
+        category.id,
       ).map((layer) => ({
         name: layer.id as ThemeLayerName,
         label: layer.name[currentLang] || layer.name.nb,
         notReady: layer.notReady,
       }));
 
-      if (subcategories.length > 0) {
-        const subThemes: SubTheme[] = subcategories.map((subCategory) => {
-          const layers = themeLayerConfig.layers.filter(
-            (layer) => layer.categoryId === subCategory.id,
-          );
-          return {
-            name: subCategory.id,
-            heading: subCategory.name[currentLang] || subCategory.name.nb,
-            layers: layers.map((layer) => ({
-              name: layer.id as ThemeLayerName,
-              label: layer.name[currentLang] || layer.name.nb,
-              notReady: layer.notReady,
-            })),
-          };
-        });
+      return {
+        name: category.id,
+        heading: category.name[currentLang] || category.name.nb,
+        subThemes: subcategories.map(createTheme),
+        directLayers,
+      };
+    };
 
-        result.push({
-          name: mainCategory.id,
-          heading: mainCategory.name[currentLang] || mainCategory.name.nb,
-          subThemes,
-          directLayers,
-        });
-      } else {
-        result.push({
-          name: mainCategory.id,
-          heading: mainCategory.name[currentLang] || mainCategory.name.nb,
-          subThemes: [],
-          directLayers,
-        });
-      }
-    });
-
-    return result;
+    return mainCategories.map(createTheme);
   }, [i18n.language]);
+
+  const getThemeLayers = useCallback((theme: Theme): Theme['directLayers'] => {
+    return [
+      ...theme.directLayers,
+      ...theme.subThemes.flatMap(getThemeLayers),
+    ];
+  }, []);
 
   const getActiveCategoryCount = useCallback(
     (theme: Theme): number => {
-      return theme.subThemes.reduce((count, subTheme) => {
-        return (
-          count +
-          subTheme.layers.filter((layer) => isLayerChecked(layer.name)).length
-        );
-      }, 0);
+      return getThemeLayers(theme).filter((layer) =>
+        isLayerChecked(layer.name),
+      ).length;
     },
-    [isLayerChecked],
+    [getThemeLayers, isLayerChecked],
   );
 
-  const getTotalCategoryLayers = useCallback((theme: Theme): number => {
-    return theme.subThemes.reduce((count, subTheme) => {
-      return count + subTheme.layers.length;
-    }, 0);
-  }, []);
+  const getTotalCategoryLayers = useCallback(
+    (theme: Theme): number => getThemeLayers(theme).length,
+    [getThemeLayers],
+  );
 
   const toggleLayer = useCallback(
     (layerName: ThemeLayerName) => {

@@ -11,6 +11,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Place names',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
+      parentId: 'borders',
     },
     {
       id: 'placeNameLanguages',
