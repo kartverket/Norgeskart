@@ -93,6 +93,7 @@ type SjoLayerName =
   | 'sjoAvtaltAvgrensningslinje';
 
 type ConfigThemeLayerName =
+  | 'landslideAndDebrisFlowSusceptibility'
   | 'historicalRoute'
   | 'coastalTrail'
   | 'culturalTrail'

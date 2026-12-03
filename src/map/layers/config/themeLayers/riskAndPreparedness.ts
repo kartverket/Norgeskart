@@ -3,7 +3,7 @@ import { ThemeLayerConfig } from '../../themeLayerConfigApi';
 export const riskAndPreparednessConfig: ThemeLayerConfig = {
   categories: [
     {
-      id: 'hazards',
+      id: 'riskAndPreparedness',
       groupid: 40,
       name: {
         nb: 'Fare, risiko og beredskap',
@@ -12,5 +12,23 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       },
     },
   ],
-  layers: [],
+  layers: [
+    {
+      id: 'landslideAndDebrisFlowSusceptibility',
+      name: {
+        nb: 'Aktsomhet for jord- og flomskred',
+        nn: 'Aktsemd for jord- og flaumskred',
+        en: 'Landslide and debris flow susceptibility',
+      },
+      layers:
+        'Jord_flomskred_aktsomhetsomrader58338,Jord_flomskred_aktsomhetsomrader',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/JordFlomskredAktsomhet/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+  ],
 };
