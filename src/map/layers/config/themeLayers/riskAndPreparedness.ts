@@ -30,5 +30,22 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
     },
+    {
+      id: 'quickClayLandslideSusceptibility',
+      name: {
+        nb: 'Aktsomhet for kvikkleireskred',
+        nn: 'Aktsemd for kvikkleireskred',
+        en: 'Quick clay landslide susceptibility',
+      },
+      layers:
+        'KvikkleireskredAktsomhetDekning,KvikkleireskredAktsomhet',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/KvikkleireskredAktsomhet/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
   ],
 };

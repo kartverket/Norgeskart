@@ -94,6 +94,7 @@ type SjoLayerName =
 
 type ConfigThemeLayerName =
   | 'landslideAndDebrisFlowSusceptibility'
+  | 'quickClayLandslideSusceptibility'
   | 'historicalRoute'
   | 'coastalTrail'
   | 'culturalTrail'
