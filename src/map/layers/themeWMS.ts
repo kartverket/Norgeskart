@@ -78,6 +78,7 @@ type FactsLayerName = 'osloMarkaBorder';
 
 type SjoLayerName =
   | 'sjoFartsgrenserFritidsfartoy'
+  | 'sjoVrakOgHefter'
   | 'sjoDybdedatakvalitetSjokart'
   | 'sjoIkkeSjomalt'
   | 'sjoFarligeBolger'

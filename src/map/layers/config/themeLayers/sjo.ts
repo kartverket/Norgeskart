@@ -70,6 +70,20 @@ export const sjoConfig: ThemeLayerConfig = {
       infoFormat: 'application/vnd.ogc.gml',
       useLegendGraphic: true,
     },
+    {
+      id: 'sjoVrakOgHefter',
+      name: {
+        nb: 'Vrak og hefter',
+        nn: 'Vrak og hefte',
+        en: 'Wrecks and obstructions',
+      },
+      layers: 'vrak_og_hefter_wms',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.vrak_hefter',
+      queryable: true,
+      useLegendGraphic: true,
+    },
     // --- Dybdedatakvalitet layers ---
     {
       id: 'sjoDybdedatakvalitetSjokart',
