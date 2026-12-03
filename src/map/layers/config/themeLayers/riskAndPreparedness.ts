@@ -37,8 +37,7 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
         nn: 'Aktsemd for kvikkleireskred',
         en: 'Quick clay landslide susceptibility',
       },
-      layers:
-        'KvikkleireskredAktsomhetDekning,KvikkleireskredAktsomhet',
+      layers: 'KvikkleireskredAktsomhetDekning,KvikkleireskredAktsomhet',
       categoryId: 'riskAndPreparedness',
       groupid: 40,
       wmsUrl:
@@ -77,6 +76,22 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       groupid: 40,
       wmsUrl:
         'https://kart.nve.no/enterprise/services/Flomaktsomhet/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'rockfallSusceptibilityAreas',
+      name: {
+        nb: 'Steinsprang - aktsomhetsområder',
+        nn: 'Steinsprang - aktsemdsområde',
+        en: 'Rockfall susceptibility areas',
+      },
+      layers: 'Utlopsomrade,Utlosningsomrade,Steinsprang-AktsomhetOmrader',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/SkredSteinAktR/MapServer/WMSServer',
       queryable: true,
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,

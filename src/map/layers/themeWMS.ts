@@ -97,6 +97,7 @@ type ConfigThemeLayerName =
   | 'quickClayLandslideSusceptibility'
   | 'snowAvalancheSusceptibility'
   | 'floodSusceptibilityAreas'
+  | 'rockfallSusceptibilityAreas'
   | 'historicalRoute'
   | 'coastalTrail'
   | 'culturalTrail'
