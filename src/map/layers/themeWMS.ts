@@ -77,9 +77,9 @@ type OutdoorsLifeLayerName =
 type FactsLayerName = 'osloMarkaBorder';
 
 type SjoLayerName =
-  | 'sjoAnkerplasser'
   | 'sjoFartsgrenserFritidsfartoy'
   | 'sjoVrakOgHefter'
+  | 'sjoAnkerplasser'
   | 'sjoDybdedatakvalitetSjokart'
   | 'sjoIkkeSjomalt'
   | 'sjoFarligeBolger'
@@ -96,6 +96,7 @@ type ConfigThemeLayerName =
   | 'landslideAndDebrisFlowSusceptibility'
   | 'quickClayLandslideSusceptibility'
   | 'snowAvalancheSusceptibility'
+  | 'floodSusceptibilityAreas'
   | 'historicalRoute'
   | 'coastalTrail'
   | 'culturalTrail'

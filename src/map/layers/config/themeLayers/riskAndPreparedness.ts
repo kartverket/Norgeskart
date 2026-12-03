@@ -64,5 +64,22 @@ export const riskAndPreparednessConfig: ThemeLayerConfig = {
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
     },
+    {
+      id: 'floodSusceptibilityAreas',
+      name: {
+        nb: 'Flom aktsomhetsområder',
+        nn: 'Aktsemdsområde for flaum',
+        en: 'Flood susceptibility areas',
+      },
+      layers:
+        'FlomAktsomhet_Dekning,Flom_aktsomhetsomrade,MaksimalVannstandstigning',
+      categoryId: 'riskAndPreparedness',
+      groupid: 40,
+      wmsUrl:
+        'https://kart.nve.no/enterprise/services/Flomaktsomhet/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
   ],
 };

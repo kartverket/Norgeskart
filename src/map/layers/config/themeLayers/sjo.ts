@@ -55,20 +55,6 @@ export const sjoConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
-      id: 'sjoAnkerplasser',
-      name: {
-        nb: 'Ankerplasser',
-        nn: 'Ankerplassar',
-        en: 'Anchorages',
-      },
-      layers: 'ankerplasser_wms',
-      categoryId: 'sjo',
-      groupid: 14,
-      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ankerplasser',
-      queryable: true,
-      useLegendGraphic: true,
-    },
-    {
       id: 'sjoFartsgrenserFritidsfartoy',
       name: {
         nb: 'Fartsgrenser for fritidsfartøy',
@@ -95,6 +81,20 @@ export const sjoConfig: ThemeLayerConfig = {
       categoryId: 'sjo',
       groupid: 14,
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.vrak_hefter',
+      queryable: true,
+      useLegendGraphic: true,
+    },
+    {
+      id: 'sjoAnkerplasser',
+      name: {
+        nb: 'Ankerplasser',
+        nn: 'Ankerplassar',
+        en: 'Anchorages',
+      },
+      layers: 'ankerplasser_wms',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ankerplasser',
       queryable: true,
       useLegendGraphic: true,
     },
