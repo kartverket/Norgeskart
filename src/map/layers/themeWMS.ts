@@ -77,6 +77,7 @@ type OutdoorsLifeLayerName =
 type FactsLayerName = 'osloMarkaBorder';
 
 type SjoLayerName =
+  | 'sjoFartsgrenserFritidsfartoy'
   | 'sjoDybdedatakvalitetSjokart'
   | 'sjoIkkeSjomalt'
   | 'sjoFarligeBolger'
@@ -129,9 +130,6 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'adresses',
   'buildings',
   'parcels',
-  'protectedAreas',
-  'lakeDatabase',
-  'stateSecuredOutdoorAreas',
   'hikingTrails',
   'skiingTrails',
   'routeInfoPoints',

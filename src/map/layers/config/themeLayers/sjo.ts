@@ -54,6 +54,22 @@ export const sjoConfig: ThemeLayerConfig = {
     },
   ],
   layers: [
+    {
+      id: 'sjoFartsgrenserFritidsfartoy',
+      name: {
+        nb: 'Fartsgrenser for fritidsfartøy',
+        nn: 'Fartsgrenser for fritidsfartøy',
+        en: 'Speed limits for recreational vessels',
+      },
+      layers: 'layer_754',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://services.kystverket.no/wms.ashx',
+      queryable: true,
+      styles: 'en',
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
     // --- Dybdedatakvalitet layers ---
     {
       id: 'sjoDybdedatakvalitetSjokart',
