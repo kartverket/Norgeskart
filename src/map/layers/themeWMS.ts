@@ -111,6 +111,7 @@ type ConfigThemeLayerName =
   | 'unprepared'
   | 'preparationNotSpecified'
   | 'digitalSurfaceModel'
+  | 'digitalTerrainModel'
   | 'nivBenchmarks'
   | 'landNetPoints'
   | 'primaryNetPoints'

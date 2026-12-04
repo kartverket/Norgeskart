@@ -152,6 +152,22 @@ export const fastmerkerLayerConfig: ThemeLayerConfig = {
       useLegendGraphic: true,
     },
     {
+      id: 'digitalTerrainModel',
+      name: {
+        nb: 'Digital terrengmodell',
+        nn: 'Digital terrengmodell',
+        en: 'Digital terrain model',
+      },
+      layers: 'NHM_DTM_25833:None',
+      categoryId: 'fastmerker',
+      groupid: 13,
+      wmsUrl:
+        'https://hoydedata.no/arcgis/services/NHM_DTM_25833/ImageServer/WMSServer',
+      queryable: true,
+      infoFormat: 'text/plain',
+      useLegendGraphic: true,
+    },
+    {
       id: 'utmGrid',
       name: {
         nb: 'UTM-rutenett',
