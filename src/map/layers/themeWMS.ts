@@ -110,6 +110,7 @@ type ConfigThemeLayerName =
   | 'snowmobile'
   | 'unprepared'
   | 'preparationNotSpecified'
+  | 'digitalSurfaceModel'
   | 'nivBenchmarks'
   | 'landNetPoints'
   | 'primaryNetPoints'

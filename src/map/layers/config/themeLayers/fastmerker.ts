@@ -136,6 +136,22 @@ export const fastmerkerLayerConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
+      id: 'digitalSurfaceModel',
+      name: {
+        nb: 'Digital overflatemodell',
+        nn: 'Digital overflatemodell',
+        en: 'Digital surface model',
+      },
+      layers: 'NHM_DOM_25833:None',
+      categoryId: 'fastmerker',
+      groupid: 13,
+      wmsUrl:
+        'https://hoydedata.no/arcgis/services/NHM_DOM_25833/ImageServer/WMSServer',
+      queryable: true,
+      infoFormat: 'text/plain',
+      useLegendGraphic: true,
+    },
+    {
       id: 'utmGrid',
       name: {
         nb: 'UTM-rutenett',
