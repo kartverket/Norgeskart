@@ -130,17 +130,13 @@ export const MapThemes = () => {
   }, [i18n.language]);
 
   const getThemeLayers = useCallback((theme: Theme): Theme['directLayers'] => {
-    return [
-      ...theme.directLayers,
-      ...theme.subThemes.flatMap(getThemeLayers),
-    ];
+    return [...theme.directLayers, ...theme.subThemes.flatMap(getThemeLayers)];
   }, []);
 
   const getActiveCategoryCount = useCallback(
     (theme: Theme): number => {
-      return getThemeLayers(theme).filter((layer) =>
-        isLayerChecked(layer.name),
-      ).length;
+      return getThemeLayers(theme).filter((layer) => isLayerChecked(layer.name))
+        .length;
     },
     [getThemeLayers, isLayerChecked],
   );

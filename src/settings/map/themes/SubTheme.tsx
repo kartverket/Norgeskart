@@ -52,8 +52,7 @@ export const SubThemeSection = ({
 
   return (
     <Box key={subTheme.name} marginBottom={2}>
-      {subTheme.subThemes.length === 0 &&
-      subTheme.directLayers.length === 1 ? (
+      {subTheme.subThemes.length === 0 && subTheme.directLayers.length === 1 ? (
         <LayerLine
           toggleLayer={toggleLayer}
           layer={subTheme.directLayers[0]}
