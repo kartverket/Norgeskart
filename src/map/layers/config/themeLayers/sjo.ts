@@ -98,6 +98,21 @@ export const sjoConfig: ThemeLayerConfig = {
       queryable: true,
       useLegendGraphic: true,
     },
+    {
+      id: 'sjoBunntypeFraSjomaling',
+      name: {
+        nb: 'Bunntype fra sjømåling',
+        nn: 'Botntype frå sjømåling',
+        en: 'Seabed type from hydrographic surveys',
+      },
+      layers: 'Bunntype',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://geo.ngu.no/mapserver/MarinBunnsedimenterWMS/',
+      queryable: true,
+      infoFormat: 'text/plain',
+      useLegendGraphic: true,
+    },
     // --- Dybdedatakvalitet layers ---
     {
       id: 'sjoDybdedatakvalitetSjokart',
