@@ -143,9 +143,7 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'buildings',
   'parcels',
   'hikingTrails',
-  'skiingTrails',
   'routeInfoPoints',
-  'bikeTrails',
   'waterTrails',
 ];
 

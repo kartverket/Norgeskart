@@ -37,6 +37,11 @@ import { ThemeLayerName } from '../../../map/layers/themeWMS';
 import { LayerLine, SubThemeSection } from './SubTheme';
 import { Theme } from './types';
 
+const getThemeLayers = (theme: Theme): Theme['directLayers'] => [
+  ...theme.directLayers,
+  ...theme.subThemes.flatMap(getThemeLayers),
+];
+
 export const MapThemesHeader = () => {
   const { t } = useTranslation();
   const activeLayerCount = useAtomValue(activeThemeLayersAtom).size;
@@ -129,21 +134,17 @@ export const MapThemes = () => {
     return mainCategories.map(createTheme);
   }, [i18n.language]);
 
-  const getThemeLayers = useCallback((theme: Theme): Theme['directLayers'] => {
-    return [...theme.directLayers, ...theme.subThemes.flatMap(getThemeLayers)];
-  }, []);
-
   const getActiveCategoryCount = useCallback(
     (theme: Theme): number => {
       return getThemeLayers(theme).filter((layer) => isLayerChecked(layer.name))
         .length;
     },
-    [getThemeLayers, isLayerChecked],
+    [isLayerChecked],
   );
 
   const getTotalCategoryLayers = useCallback(
     (theme: Theme): number => getThemeLayers(theme).length,
-    [getThemeLayers],
+    [],
   );
 
   const toggleLayer = useCallback(
