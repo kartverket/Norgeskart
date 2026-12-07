@@ -154,5 +154,35 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       legacyId: 'norgeskart.1015',
       queryable: true,
     },
+    {
+      id: 'slopeMap',
+      name: {
+        nb: 'Bratthetskart',
+        nn: 'Brattleikskart',
+        en: 'Slope map',
+      },
+      type: 'xyz',
+      xyzUrl:
+        'https://gis3.nve.no/arcgis/rest/services/wmts/Bratthet_2024/MapServer/tile/{z}/{y}/{x}',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      queryable: false,
+      noLegend: true,
+    },
+    {
+      id: 'slopeAndRunoutAreaMap',
+      name: {
+        nb: 'Bratthets- og utløpsområdekart',
+        nn: 'Brattleiks- og utløpsområdekart',
+        en: 'Slope and runout area map',
+      },
+      type: 'xyz',
+      xyzUrl:
+        'https://gis3.nve.no/arcgis/rest/services/wmts/Bratthet_med_utlop_2024/MapServer/tile/{z}/{y}/{x}',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      queryable: false,
+      noLegend: true,
+    },
   ],
 };

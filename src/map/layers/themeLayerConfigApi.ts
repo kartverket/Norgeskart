@@ -62,9 +62,10 @@ export interface ThemeLayerDefinition {
     nn: string;
     en: string;
   };
-  type?: 'wms' | 'geojson';
+  type?: 'wms' | 'geojson' | 'xyz';
   wmsUrl?: string;
   geojsonUrl?: string;
+  xyzUrl?: string;
   sourceEpsg?: string;
   style?: ThemeLayerStyle;
   legendUrl?: string;

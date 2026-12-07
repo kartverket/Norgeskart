@@ -1,7 +1,7 @@
 import ImageLayer from 'ol/layer/Image.js';
 import TileLayer from 'ol/layer/Tile';
 import VectorLayer from 'ol/layer/Vector';
-import { ImageWMS, TileWMS } from 'ol/source';
+import { ImageWMS, TileWMS, XYZ } from 'ol/source';
 import { createGeoJsonThemeLayer } from './themeGeoJson';
 import type {
   ThemeLayerConfig,
@@ -70,10 +70,10 @@ type OutdoorsLifeLayerName =
   | 'lakeDatabase'
   | 'stateSecuredOutdoorAreas'
   | 'hikingTrails'
-  | 'skiingTrails'
   | 'routeInfoPoints'
-  | 'bikeTrails'
-  | 'waterTrails';
+  | 'waterTrails'
+  | 'slopeMap'
+  | 'slopeAndRunoutAreaMap';
 type FactsLayerName = 'osloMarkaBorder';
 
 type SjoLayerName =
@@ -155,6 +155,22 @@ export const createThemeLayerFromConfig = (
 ): TileLayer | VectorLayer | ImageLayer<ImageWMS> | null => {
   if (layerDef.type === 'geojson' && layerDef.geojsonUrl) {
     return createGeoJsonThemeLayer(layerDef, projection);
+  }
+
+  if (layerDef.type === 'xyz' && layerDef.xyzUrl) {
+    return new TileLayer({
+      source: new XYZ({
+        url: layerDef.xyzUrl,
+        projection: 'EPSG:3857',
+        transition: 0,
+      }),
+      properties: {
+        id: `theme.${layerDef.id}`,
+        queryable: false,
+        layerTitle: layerDef.name.nb || layerDef.id,
+      },
+      preload: 1,
+    });
   }
 
   if (!layerDef.layers) {
