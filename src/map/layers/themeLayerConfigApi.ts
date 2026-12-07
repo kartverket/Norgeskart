@@ -1,6 +1,5 @@
 import { getEnv } from '../../env';
 import { borderConfig } from './config/themeLayers/borders';
-import { dekningConfig } from './config/themeLayers/dekning';
 import { fastmerkerLayerConfig } from './config/themeLayers/fastmerker';
 import { historicalMapsConfig } from './config/themeLayers/historicalMaps';
 import { outdoorRecreationLayerConfig } from './config/themeLayers/outdoorRecreation';
@@ -106,7 +105,6 @@ const getThemeLayerConfig = () => {
     placeNamesConfig,
     historicalMapsConfig,
     tilgjengelighetConfig,
-    dekningConfig,
     ...(getEnv().layerProviderParameters.topoRgis.fargeUrl
       ? [topoQgisConfig, topoQgisGraaConfig, topoQgisForenkletConfig]
       : []),

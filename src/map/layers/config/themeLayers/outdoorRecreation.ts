@@ -116,32 +116,6 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       useLegendGraphic: true,
     },
     {
-      id: 'skiingTrails',
-      name: {
-        nb: 'Skiløyper',
-        nn: 'Skiløyper',
-        en: 'Ski trails',
-      },
-      layers: 'Skiloype',
-      categoryId: 'outdoorRecreation',
-      groupid: 5,
-      legacyId: 'norgeskart.1013',
-      queryable: true,
-    },
-    {
-      id: 'bikeTrails',
-      name: {
-        nb: 'Sykkelruter',
-        nn: 'Sykkelruter',
-        en: 'Bike trails',
-      },
-      layers: 'Sykkelrute',
-      categoryId: 'outdoorRecreation',
-      groupid: 5,
-      legacyId: 'norgeskart.1014',
-      queryable: true,
-    },
-    {
       id: 'waterTrails',
       name: {
         nb: 'Andre ruter',
