@@ -234,8 +234,7 @@ export const MapThemes = () => {
         {configThemeLayers.map((theme) => {
           const activeInCategory = getActiveCategoryCount(theme);
           const totalInCategory = getTotalCategoryLayers(theme);
-          const defaultOpen =
-            theme.subThemes.length === 1 && theme.directLayers.length === 0;
+          const defaultOpen = theme.subThemes.length === 1;
 
           return (
             <AccordionItem key={theme.name} value={theme.name}>
