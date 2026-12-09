@@ -427,7 +427,12 @@ export const FeatureInfoSection = () => {
     : 0;
 
   useEffect(() => {
-    if (totalFeatures === 1 && !accordion.value.includes('featureInfo')) {
+    // Auto-open when each layer has at most one hit (e.g. Boplikt + matrikkel),
+    // so matrikkel data is not hidden just because Boplikt adds a second hit.
+    const oneHitPerLayer =
+      totalFeatures > 0 &&
+      (result?.layers.every((layer) => layer.features.length <= 1) ?? false);
+    if (oneHitPerLayer && !accordion.value.includes('featureInfo')) {
       accordion.setValue([...accordion.value, 'featureInfo']);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -455,8 +460,8 @@ export const FeatureInfoSection = () => {
     return null;
   }
 
-  const defaultExpanded =
-    result.layers.length > 0 ? [result.layers[0].layerId] : [];
+  // All layers expanded, not just the first (Boplikt sorts before matrikkel)
+  const defaultExpanded = result.layers.map((layer) => layer.layerId);
 
   return (
     <AccordionItem value="featureInfo">
@@ -469,7 +474,7 @@ export const FeatureInfoSection = () => {
         </Flex>
       </AccordionItemTrigger>
       <AccordionItemContent>
-        <AccordionRoot collapsible defaultValue={defaultExpanded}>
+        <AccordionRoot collapsible multiple defaultValue={defaultExpanded}>
           {result.layers.map((layerInfo) => (
             <LayerFeatureInfoSection
               key={layerInfo.layerId}
