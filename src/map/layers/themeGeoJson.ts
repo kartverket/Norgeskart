@@ -4,8 +4,11 @@ import { FeatureLike } from 'ol/Feature';
 import { GeoJSON } from 'ol/format';
 import { Geometry } from 'ol/geom';
 import VectorLayer from 'ol/layer/Vector';
+import { tile as tileStrategy } from 'ol/loadingstrategy';
+import { transformExtent } from 'ol/proj';
 import VectorSource from 'ol/source/Vector';
 import { Fill, Stroke, Style, Text } from 'ol/style';
+import { createXYZ } from 'ol/tilegrid';
 import type {
   ThemeLayerDefinition,
   ThemeLayerStyle,
@@ -85,13 +88,33 @@ export const createGeoJsonThemeLayer = (
 ): VectorLayer => {
   const sourceEpsg = layerDef.sourceEpsg ?? 'EPSG:4326';
 
-  const vectorSource = new VectorSource<Feature<Geometry>>({
-    url: layerDef.geojsonUrl,
-    format: new GeoJSON({
-      dataProjection: sourceEpsg,
-      featureProjection: mapProjection,
-    }),
+  const format = new GeoJSON({
+    dataProjection: sourceEpsg,
+    featureProjection: mapProjection,
   });
+
+  const vectorSource = layerDef.bboxLoading
+    ? new VectorSource<Feature<Geometry>>({
+        format,
+        strategy: tileStrategy(createXYZ({ tileSize: 512 })),
+        loader: async (extent, _resolution, projection) => {
+          const bbox = transformExtent(extent, projection, sourceEpsg).join(
+            ',',
+          );
+          const separator = layerDef.geojsonUrl?.includes('?') ? '&' : '?';
+          const response = await fetch(
+            `${layerDef.geojsonUrl}${separator}bbox=${bbox}`,
+          );
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          return format.readFeatures(await response.json(), {
+            featureProjection: projection,
+          });
+        },
+      })
+    : new VectorSource<Feature<Geometry>>({
+        url: layerDef.geojsonUrl,
+        format,
+      });
 
   const layer = new VectorLayer({
     source: vectorSource,

@@ -31,10 +31,11 @@ export const propertyInfoConfig: ThemeLayerConfig = {
         nn: 'Buplikttområde',
         en: 'Residency requirement areas',
       },
-      // OGC API Features; 43 items, so one request with a high limit is enough
+      // OGC API Features; full geometries are ~43 MB, so load per bbox
       type: 'geojson',
       geojsonUrl:
         'https://prodtest.inndelinger.api.kartverket.no/v1/collections/bopliktomraade/items?f=json&limit=1000',
+      bboxLoading: true,
       ogcApiUrl: 'https://prodtest.inndelinger.api.kartverket.no/v1',
       ogcCollection: 'bopliktomraade',
       categoryId: 'propertyInfo',
