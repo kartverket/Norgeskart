@@ -114,7 +114,8 @@
         "label": "Kopier koordinatar",
         "label_geo": "Kopier som DD",
         "toast": {
-          "title": "Kopier koordinatar som desimalgrader (f.eks. 62.0515257, 5.2972102)"
+          "title": "Kopier koordinatar som desimalgrader (t.d. 62.0515257, 5.2972102)",
+          "error": "Kunne ikkje kopiere koordinatane"
         }
       },
       "copyDMS": {
@@ -160,6 +161,10 @@
   "map": {
     "contextmenu": {
       "items": {
+        "coordinates": {
+          "label": "Kopier koordinatar",
+          "copied": "Koordinatar kopierte"
+        },
         "rettikartet": {
           "dialog": {
             "category": {

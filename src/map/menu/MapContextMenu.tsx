@@ -1,24 +1,50 @@
-import { Box, Button, Show, Stack, Tooltip } from '@kvib/react';
-import { getDefaultStore, useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { Box, HStack, Icon, Stack, Text, toaster } from '@kvib/react';
+import { useAtom, useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { mapAtom } from '../atoms';
+import { ProjectionIdentifier } from '../projections/types';
 import {
+  mapContextCoordinateAtom,
   mapContextIsOpenAtom,
   mapContextXPosAtom,
   mapContextYPosAtom,
 } from './atoms';
-import {
-  isRettIKartetDialogOpenAtom,
-  rettIKartetCoordinatesAtom,
-} from './dialogs/atoms';
 
 export const MapContextMenu = () => {
   const [isOpen, setIsOpen] = useAtom(mapContextIsOpenAtom);
-  const setIsModalOpen = useSetAtom(isRettIKartetDialogOpenAtom);
-  const setRettIKartetCoordinates = useSetAtom(rettIKartetCoordinatesAtom);
   const x = useAtomValue(mapContextXPosAtom);
   const y = useAtomValue(mapContextYPosAtom);
+  const coordinate = useAtomValue(mapContextCoordinateAtom);
+  const map = useAtomValue(mapAtom);
   const { t } = useTranslation();
+  const mapProjection = map
+    .getView()
+    .getProjection()
+    .getCode() as ProjectionIdentifier;
+  const formattedCoordinates = coordinate
+    ? formatCoordinates(coordinate, mapProjection)
+    : '';
+
+  const copyCoordinates = () => {
+    if (!coordinate) return;
+
+    setIsOpen(false);
+    navigator.clipboard
+      .writeText(formattedCoordinates)
+      .then(() => {
+        toaster.create({
+          title: t('map.contextmenu.items.coordinates.copied'),
+          duration: 1500,
+        });
+      })
+      .catch(() => {
+        toaster.create({
+          title: t('infoBox.coordinateSection.copy.toast.error'),
+          type: 'error',
+          duration: 3000,
+        });
+      });
+  };
 
   return (
     <>
@@ -27,29 +53,45 @@ export const MapContextMenu = () => {
           position="absolute"
           top={y}
           left={x}
-          onClick={() => {
-            setIsOpen(false);
-          }}
+          onClick={(event) => event.stopPropagation()}
           bg="white"
           boxShadow="md"
           borderRadius="md"
           p={2}
         >
-          <Stack>
-            <MapContextMenuItem
-              label={t('map.contextmenu.items.rettikartet.label')}
+          <Stack width="fit-content" maxWidth="320px" gap={2}>
+            <HStack
+              bg="gray.50"
+              borderRadius="sm"
+              width="fit-content"
+              px={2}
+              py={1}
+              cursor="pointer"
+              role="button"
+              tabIndex={0}
+              aria-label={t('map.contextmenu.items.coordinates.label')}
               onClick={() => {
-                const store = getDefaultStore();
-                const map = store.get(mapAtom);
-
-                const clickPos = map.getCoordinateFromPixel([x, y]);
-                setRettIKartetCoordinates(clickPos);
-
-                setIsModalOpen(true);
+                if (!window.getSelection()?.toString()) {
+                  copyCoordinates();
+                }
               }}
-              isLink
-              tooltip={t('map.contextmenu.items.rettikartet.tooltip')}
-            />
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                  copyCoordinates();
+                }
+              }}
+            >
+              <Text
+                fontSize="xs"
+                fontFamily="monospace"
+                whiteSpace="nowrap"
+                userSelect="text"
+                flex="1"
+              >
+                {formattedCoordinates}
+              </Text>
+              <Icon icon="content_copy" size={18} color="green.700" />
+            </HStack>
           </Stack>
         </Box>
       )}
@@ -57,41 +99,17 @@ export const MapContextMenu = () => {
   );
 };
 
-interface MapContextMenuItemProps {
-  label: string;
-  onClick: () => void;
-  isLink?: boolean;
-  tooltip?: string;
-}
-const MapContextMenuItem = (props: MapContextMenuItemProps) => {
-  return (
-    <Show
-      when={props.tooltip}
-      fallback={
-        <ContextMenuButton
-          label={props.label}
-          onClick={props.onClick}
-          isLink={props.isLink}
-        />
-      }
-    >
-      <Tooltip content={props.tooltip}>
-        <Box>
-          <ContextMenuButton label={props.label} onClick={props.onClick} />
-        </Box>
-      </Tooltip>
-    </Show>
-  );
-};
+const formatCoordinates = (
+  coordinate: [number, number],
+  projection: ProjectionIdentifier,
+) => {
+  const isGeographic =
+    projection === 'EPSG:4230' ||
+    projection === 'EPSG:4326' ||
+    projection === 'EPSG:4258';
+  const decimals = isGeographic ? 7 : 2;
 
-const ContextMenuButton = (props: MapContextMenuItemProps) => {
-  return (
-    <Button
-      variant="plain"
-      onClick={props.onClick}
-      rightIcon={props.isLink == true ? 'open_in_new' : undefined}
-    >
-      {props.label}
-    </Button>
-  );
+  return isGeographic
+    ? `${coordinate[1].toFixed(decimals)} ${coordinate[0].toFixed(decimals)}`
+    : `${coordinate[0].toFixed(decimals)}, ${coordinate[1].toFixed(decimals)}`;
 };
