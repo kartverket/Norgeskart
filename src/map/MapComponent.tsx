@@ -15,6 +15,7 @@ import { backgroundLayerAtomEffect } from './layers/config/backgroundLayers/atom
 import { useMap } from './mapHooks.ts';
 import { getScaleFromResolution } from './mapScale.ts';
 import {
+  mapContextCoordinateAtom,
   mapContextIsOpenAtom,
   mapContextXPosAtom,
   mapContextYPosAtom,
@@ -28,6 +29,7 @@ export const MapComponent = () => {
   const { t } = useTranslation();
   const { setDrawLayerFeatures } = useDrawSettings();
   const setIsMenuOpen = useSetAtom(mapContextIsOpenAtom);
+  const setContextCoordinate = useSetAtom(mapContextCoordinateAtom);
   const setXPos = useSetAtom(mapContextXPosAtom);
   const setYPos = useSetAtom(mapContextYPosAtom);
   const hasLoadedDrawingRef = useRef(false);
@@ -95,8 +97,16 @@ export const MapComponent = () => {
           id="map"
           style={{ width: '100%', height: '100%' }}
           onContextMenu={(e) => {
-            setXPos(e.clientX);
-            setYPos(e.clientY);
+            const rect = e.currentTarget.getBoundingClientRect();
+            const pixel: [number, number] = [
+              e.clientX - rect.left,
+              e.clientY - rect.top,
+            ];
+            setXPos(pixel[0]);
+            setYPos(pixel[1]);
+            setContextCoordinate(
+              map.getCoordinateFromPixel(pixel) as [number, number],
+            );
             setIsMenuOpen(true);
             e.stopPropagation();
             e.preventDefault();
