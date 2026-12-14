@@ -74,7 +74,13 @@
     },
     "deleteSelection": "Fjern valde",
     "end": "Ferdig",
-    "save": "Lagre teikning",
+    "save": "Lagre og kopier lenkje",
+    "saving": "Lagrar...",
+    "saveToast": {
+      "success": "Teikninga er lagra, og lenkja er kopiert til utklippstavla",
+      "error": "Teikninga kunne ikkje lagrast. Prøv igjen.",
+      "copyError": "Teikninga er lagra, men lenkja kunne ikkje kopierast. Kopier URL-en frå adressefeltet."
+    },
     "size": {
       "label": "Linjetjukkleik",
       "pointLabel": "Punktstorleik",
