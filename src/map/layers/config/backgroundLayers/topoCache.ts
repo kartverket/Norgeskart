@@ -1,14 +1,38 @@
-import { getEnv } from '../../../../env';
-import { BackgroundLayer, LayerProvider } from './types';
+import { getEnv, TopoStyle } from '../../../../env';
+import { BackgroundLayer, LayerProvider, WMTSBackgroundLayer } from './types';
 
 const env = getEnv();
-const layers = env.layerProviderParameters.topoCache.layers;
+const topoCache = env.layerProviderParameters.topoCache;
+const layers = topoCache.layers;
 const np = layers.np;
+const styles = topoCache.styles ?? {};
 
-const TopoCacheProvider: LayerProvider = {
-  capabilitiesUrl:
-    env.layerProviderParameters.topoCache.baseUrl +
-    '/service?SERVICE=WMTS&REQUEST=GetCapabilities',
+// One provider (GetCapabilities) per host; layers on the same host share it.
+const providers = new Map<string, LayerProvider>();
+const providerFor = (baseUrl: string): LayerProvider => {
+  let provider = providers.get(baseUrl);
+  if (!provider) {
+    provider = {
+      capabilitiesUrl:
+        baseUrl + '/service?SERVICE=WMTS&REQUEST=GetCapabilities',
+    };
+    providers.set(baseUrl, provider);
+  }
+  return provider;
+};
+const TopoCacheProvider = providerFor(topoCache.baseUrl);
+
+// Simple single-layer entry for a styles override (no NP grid or HiDPI twin).
+const styleLayer = (layerName: TopoStyle): WMTSBackgroundLayer | undefined => {
+  const style = styles[layerName];
+  return (
+    style && {
+      type: 'WMTS',
+      layerName,
+      wmtsLayerName: style.layer,
+      provider: providerFor(style.baseUrl),
+    }
+  );
 };
 
 export const topoCacheBackgroundLayers: BackgroundLayer[] = [
@@ -41,7 +65,7 @@ export const topoCacheBackgroundLayers: BackgroundLayer[] = [
     //   env.layerProviderParameters.topoCache.baseUrl +
     //   '/legend/topo-{scale}.png',
   },
-  {
+  styleLayer('norgeskart_gray') ?? {
     type: 'WMTS',
     layerName: 'norgeskart_gray',
     wmtsLayerName: layers.gray,
@@ -50,4 +74,8 @@ export const topoCacheBackgroundLayers: BackgroundLayer[] = [
       'EPSG:25833': { wmtsLayerName: np.gray, mode: 'above' },
     },
   },
+  ...[
+    styleLayer('norgeskart_forenklet'),
+    styleLayer('norgeskart_forenklet_gray'),
+  ].filter((layer) => layer !== undefined),
 ];

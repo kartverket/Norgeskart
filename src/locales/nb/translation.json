@@ -211,6 +211,8 @@
             "topo_2025": "Topo 2025",
             "norgeskart_standard": "Standard",
             "norgeskart_gray": "Standard (gråtone)",
+            "norgeskart_forenklet": "Forenklet",
+            "norgeskart_forenklet_gray": "Forenklet (gråtone)",
             "topo": "Standard",
             "topograatone": "Standard (gråtone)",
             "topoProd": "Topografisk",
