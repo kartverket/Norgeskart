@@ -31,6 +31,27 @@ const assignLatLon = (
 const isValidUTMRange = (east: number, north: number): boolean =>
   east >= -100000 && east <= 1200000 && north >= 5000000 && north <= 9000000;
 
+const isValidExplicitProjectedRange = (
+  projection: ProjectionIdentifier,
+  east: number,
+  north: number,
+): boolean => {
+  if (projection === 'EPSG:3857') {
+    return (
+      east >= -20037509 &&
+      east <= 20037509 &&
+      north >= -20037509 &&
+      north <= 20037509
+    );
+  }
+
+  // An explicit CRS can be used for coordinates outside the usual Norwegian
+  // UTM search area, including negative eastings in western UTM zones.
+  return (
+    east >= -3500000 && east <= 1200000 && north >= 3500000 && north <= 9000000
+  );
+};
+
 /**
  * Typed lookup of every EPSG code the parser accepts.
  * TypeScript validates each literal against the ProjectionIdentifier union, so
@@ -293,7 +314,7 @@ const parseWithEPSG = (input: string): ParsedCoordinate | null => {
   }
 
   // Projected: coord1 = easting, coord2 = northing
-  if (!isValidUTMRange(coord1, coord2)) return null;
+  if (!isValidExplicitProjectedRange(projection, coord1, coord2)) return null;
   return {
     lat: coord2,
     lon: coord1,
