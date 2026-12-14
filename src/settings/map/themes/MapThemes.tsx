@@ -24,6 +24,10 @@ import {
 import { activeThemeLayersAtom } from '../../../map/layers/atoms';
 import { backgroundLayerAtom } from '../../../map/layers/config/backgroundLayers/atoms';
 import {
+  hideBackgroundForEconomicMapAtom,
+  restoreBackgroundAfterEconomicMapAtom,
+} from '../../../map/layers/economicMapBackground';
+import {
   getDirectLayersForCategory,
   getMainCategories,
   getSubcategories,
@@ -41,6 +45,7 @@ export const MapThemesHeader = () => {
   const { t } = useTranslation();
   const activeLayerCount = useAtomValue(activeThemeLayersAtom).size;
   const setActiveThemeLayers = useSetAtom(activeThemeLayersAtom);
+  const restoreBackground = useSetAtom(restoreBackgroundAfterEconomicMapAtom);
 
   return (
     <HStack gap={2}>
@@ -65,7 +70,10 @@ export const MapThemesHeader = () => {
               size="sm"
               icon="playlist_remove"
               aria-label={t('map.settings.layers.theme.resetbutton.text')}
-              onClick={() => setActiveThemeLayers(new Set())}
+              onClick={() => {
+                restoreBackground();
+                setActiveThemeLayers(new Set());
+              }}
             />
           </Tooltip>
         </HStack>
@@ -80,6 +88,8 @@ export const MapThemes = () => {
   const { t, i18n } = useTranslation();
   const displayMapLegendControl = useAtomValue(displayMapLegendControlAtom);
   const setDisplayMapLegend = useSetAtom(displayMapLegendAtom);
+  const hideBackground = useSetAtom(hideBackgroundForEconomicMapAtom);
+  const restoreBackground = useSetAtom(restoreBackgroundAfterEconomicMapAtom);
 
   const activeCount = activeLayerSet.size;
   const showLimitWarning = activeCount >= WARNING_THRESHOLD;
@@ -177,12 +187,12 @@ export const MapThemes = () => {
       if (!checked) {
         addThemeLayerToMap(layerName);
 
-        const store = getDefaultStore();
-
         if (layerName === 'economicMapFirstEdition') {
-          store.set(backgroundLayerAtom, 'empty');
+          hideBackground();
           return;
         }
+
+        restoreBackground();
 
         if (isSjoLayer(layerName)) {
           const store = getDefaultStore();
@@ -194,9 +204,18 @@ export const MapThemes = () => {
         }
       } else {
         removeThemeLayerFromMap(layerName);
+        if (layerName === 'economicMapFirstEdition') {
+          restoreBackground();
+        }
       }
     },
-    [addThemeLayerToMap, removeThemeLayerFromMap, isLayerChecked],
+    [
+      addThemeLayerToMap,
+      hideBackground,
+      isLayerChecked,
+      removeThemeLayerFromMap,
+      restoreBackground,
+    ],
   );
 
   return (

@@ -19,6 +19,7 @@ const backgroundLayerOrder = new Map<BackgroundLayerName, number>([
 
 // Not offered in the picker; still configured so old ?backgroundLayer= links keep working.
 const hiddenBackgroundLayers: ReadonlySet<BackgroundLayerName> = new Set([
+  'empty',
   'Basisdata_NP_Basiskart_Svalbard_WMTS_25833',
   'Basisdata_NP_Basiskart_JanMayen_WMTS_25833',
 ]);
