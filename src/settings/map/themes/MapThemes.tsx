@@ -187,8 +187,6 @@ export const MapThemes = () => {
       if (!checked) {
         addThemeLayerToMap(layerName);
 
-        const store = getDefaultStore();
-
         if (layerName === 'economicMapFirstEdition') {
           hideBackground();
           return;
