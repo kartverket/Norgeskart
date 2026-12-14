@@ -120,9 +120,7 @@ export const BackgroundLayerPopover = () => {
                   ? 'Nibcache_web_mercator_v2'
                   : layerName === 'norgeskart_standard'
                     ? 'topo'
-                    : layerName === 'norgeskart_gray'
-                      ? 'topograatone'
-                      : layerName
+                    : layerName
               }`,
               {
                 defaultValue: t(
