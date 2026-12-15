@@ -74,10 +74,9 @@
     },
     "deleteSelection": "Fjern valgte",
     "end": "Ferdig",
-    "save": "Lagre og kopier lenke",
-    "saving": "Lagrer...",
+    "save": "Del tegning",
     "saveToast": {
-      "success": "Tegningen er lagret, og lenken er kopiert til utklippstavlen",
+      "success": "URL-en er oppdatert og kopiert til utklippstavlen.",
       "error": "Tegningen kunne ikke lagres. Prøv igjen.",
       "copyError": "Tegningen er lagret, men lenken kunne ikke kopieres. Kopier URL-en fra adressefeltet."
     },

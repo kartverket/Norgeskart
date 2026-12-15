@@ -74,10 +74,9 @@
     },
     "deleteSelection": "Remove selected",
     "end": "Done",
-    "save": "Save and copy link",
-    "saving": "Saving...",
+    "save": "Share drawing",
     "saveToast": {
-      "success": "The drawing is saved, and the link has been copied to the clipboard",
+      "success": "The URL has been updated and copied to the clipboard.",
       "error": "The drawing could not be saved. Try again.",
       "copyError": "The drawing is saved, but the link could not be copied. Copy the URL from the address bar."
     },

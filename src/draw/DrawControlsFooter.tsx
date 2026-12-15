@@ -263,14 +263,14 @@ export const DrawControlFooter = ({
             </PopoverRoot>
           </HStack>
           <Button
-            leftIcon="content_copy"
+            leftIcon="share"
             size="sm"
             colorPalette="green"
             marginLeft="auto"
             disabled={isSaving}
             onClick={onSaveFeatures}
           >
-            {isSaving ? t('draw.saving') : t('draw.save')}
+            {t('draw.save')}
           </Button>
         </HStack>
       </Box>
