@@ -8,6 +8,7 @@ import {
   RadioGroup,
   SelectContent,
   SelectItem,
+  SelectItemGroup,
   SelectLabel,
   SelectRoot,
   SelectTrigger,
@@ -55,9 +56,10 @@ const getSelectedLayout = (
 
 // Fixed print scales (as in Norgeskart3's print menu). 'auto' = box fitted to the screen,
 // scale follows the zoom level.
-const PRINT_SCALES = [
-  250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000,
-  1000000, 2500000,
+const SCALE_GROUPS = [
+  { key: 'detailed', scales: [250, 500, 1000, 2500, 5000] },
+  { key: 'topographic', scales: [10000, 25000, 50000, 100000] },
+  { key: 'overview', scales: [250000, 500000, 1000000, 2500000] },
 ];
 const AUTO_SCALE = 'auto';
 const PT_TO_METERS = 0.0254 / 72; // layout width/height are in pt
@@ -163,13 +165,26 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
     view.setResolution(view.getConstrainedResolution(needed, 1));
   }, [map, groundW, groundH]);
 
+  const scaleLabel = (s: number) => `1 : ${s.toLocaleString('no-NO')}`;
+  const scaleGroups = SCALE_GROUPS.map((g) => ({
+    label: t(`printExtent.scaleGroups.${g.key}`),
+    items: g.scales.map((s) => ({ value: String(s), label: scaleLabel(s) })),
+  }));
   const scaleOptions = [
     { value: AUTO_SCALE, label: t('printExtent.scaleAuto') },
-    ...PRINT_SCALES.map((s) => ({
-      value: String(s),
-      label: `1 : ${s.toLocaleString('no-NO')}`,
-    })),
+    ...scaleGroups.flatMap((g) => g.items),
   ];
+
+  // "9,8 × 13,4 km" / "71 × 99 m": page footprint on the ground at the fixed scale.
+  const groundSize = (() => {
+    if (!groundW || !groundH) return null;
+    const km = Math.max(groundW, groundH) >= 1000;
+    const fmt = (m: number) =>
+      (km ? m / 1000 : m).toLocaleString('no-NO', {
+        maximumFractionDigits: km && m < 100000 ? 1 : 0,
+      });
+    return `${fmt(groundW)} × ${fmt(groundH)} ${km ? 'km' : 'm'}`;
+  })();
 
   const handlePrint = async () => {
     // Fixed scale: exact ground size, not the pixel-rounded box, so the PDF says 1:fixedScale.
@@ -264,30 +279,6 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             </SelectContent>
           </HStack>
         </SelectRoot>
-        <SelectRoot
-          collection={createListCollection({ items: scaleOptions })}
-          value={[fixedScale ? String(fixedScale) : AUTO_SCALE]}
-          width="180px"
-          onValueChange={(details) => {
-            const v = details.value[0];
-            if (!v) return;
-            setFixedScale(v === AUTO_SCALE ? null : Number(v));
-          }}
-        >
-          <HStack gap={4} mt={4}>
-            <SelectLabel>{t('printExtent.scaleSelectLabel')}</SelectLabel>
-            <SelectTrigger width="180px">
-              <SelectValueText />
-            </SelectTrigger>
-            <SelectContent>
-              {scaleOptions.map((option) => (
-                <SelectItem key={option.value} item={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </HStack>
-        </SelectRoot>
         <Separator mt={4} />
         <Box mt={4}>
           <Text fontSize="sm" fontWeight="semibold" mb={2}>
@@ -311,18 +302,53 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             </Stack>
           </RadioGroup>
         </Box>
-        <Separator mt={4} mb={4} />
-        {printScale && (
+        <Separator mt={4} />
+        <SelectRoot
+          mt={4}
+          collection={createListCollection({ items: scaleOptions })}
+          value={[fixedScale ? String(fixedScale) : AUTO_SCALE]}
+          onValueChange={(details) => {
+            const v = details.value[0];
+            if (!v) return;
+            setFixedScale(v === AUTO_SCALE ? null : Number(v));
+          }}
+        >
+          <SelectLabel fontSize="sm" fontWeight="semibold" mb={2}>
+            {t('printExtent.scaleSelectLabel')}
+          </SelectLabel>
+          <SelectTrigger width="100%" maxWidth="280px">
+            <SelectValueText />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem item={AUTO_SCALE}>
+              {t('printExtent.scaleAuto')}
+            </SelectItem>
+            {scaleGroups.map((group) => (
+              <SelectItemGroup key={group.label} label={group.label}>
+                {group.items.map((option) => (
+                  <SelectItem key={option.value} item={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectItemGroup>
+            ))}
+          </SelectContent>
+        </SelectRoot>
+        <Text fontSize="sm" color="gray.600" mt={2} aria-live="polite">
+          {fixedScale && groundSize
+            ? `${t('printExtent.scaleFixedArea', { size: groundSize })} ${t('printExtent.scaleFixedNote')}`
+            : t('printExtent.scaleAutoHelper')}
+        </Text>
+        {printScale && !fixedScale && (
           <Stack alignItems="flex-start" gap={1}>
+            <Separator mt={4} mb={3} width="100%" />
             <Text fontSize="sm" fontWeight="bold">
               {t('printExtent.scale')}: 1 : {printScale.toLocaleString('no-NO')}
             </Text>
             <Text fontSize="sm">
-              {fixedScale
-                ? t('printExtent.scaleFixedNote')
-                : t('printExtent.scaleNote', {
-                    screenScale: screenScale?.toLocaleString('no-NO'),
-                  })}
+              {t('printExtent.scaleNote', {
+                screenScale: screenScale?.toLocaleString('no-NO'),
+              })}
             </Text>
           </Stack>
         )}
