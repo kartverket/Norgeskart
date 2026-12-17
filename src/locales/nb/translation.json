@@ -648,11 +648,6 @@
     "scaleFixedNote": "Flytt kartet for å velge utsnitt. Zoom endrer bare rammens størrelse.",
     "scaleAutoHelper": "Målestokken følger zoomnivået i kartet.",
     "scaleFixedArea": "Arket dekker {{size}} på bakken.",
-    "scaleGroups": {
-      "detailed": "Detaljert",
-      "topographic": "Topografisk",
-      "overview": "Oversikt"
-    },
     "vectorTileFallbackWarning": "Nautisk bakgrunnskart støttes ikke av utskriftstjenesten og erstattes med sjøkart oppdatert EFS i utskriften.",
     "projectionWarning": "Utskriften vil alltid være i UTM-sone 33 (EPSG:25833), uavhengig av valgt kartprojeksjon."
   },

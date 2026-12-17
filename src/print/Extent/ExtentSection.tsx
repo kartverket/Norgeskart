@@ -8,7 +8,6 @@ import {
   RadioGroup,
   SelectContent,
   SelectItem,
-  SelectItemGroup,
   SelectLabel,
   SelectRoot,
   SelectTrigger,
@@ -60,10 +59,9 @@ const getSelectedLayout = (
 
 // Fixed print scales (as in Norgeskart3's print menu). 'auto' = box fitted to the screen,
 // scale follows the zoom level.
-const SCALE_GROUPS = [
-  { key: 'detailed', scales: [250, 500, 1000, 2500, 5000] },
-  { key: 'topographic', scales: [10000, 25000, 50000, 100000] },
-  { key: 'overview', scales: [250000, 500000, 1000000, 2500000] },
+const PRINT_SCALES = [
+  250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000,
+  1000000, 2500000,
 ];
 const AUTO_SCALE = 'auto';
 const PT_TO_METERS = 0.0254 / 72; // layout width/height are in pt
@@ -179,14 +177,12 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
     view.setResolution(view.getConstrainedResolution(needed, 1));
   }, [map, groundW, groundH]);
 
-  const scaleLabel = (s: number) => `1 : ${s.toLocaleString('no-NO')}`;
-  const scaleGroups = SCALE_GROUPS.map((g) => ({
-    label: t(`printExtent.scaleGroups.${g.key}`),
-    items: g.scales.map((s) => ({ value: String(s), label: scaleLabel(s) })),
-  }));
   const scaleOptions = [
     { value: AUTO_SCALE, label: t('printExtent.scaleAuto') },
-    ...scaleGroups.flatMap((g) => g.items),
+    ...PRINT_SCALES.map((s) => ({
+      value: String(s),
+      label: `1 : ${s.toLocaleString('no-NO')}`,
+    })),
   ];
 
   // "9,8 × 13,4 km" / "71 × 99 m": page footprint on the ground at the fixed scale.
@@ -335,17 +331,10 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             <SelectValueText />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem item={AUTO_SCALE}>
-              {t('printExtent.scaleAuto')}
-            </SelectItem>
-            {scaleGroups.map((group) => (
-              <SelectItemGroup key={group.label} label={group.label}>
-                {group.items.map((option) => (
-                  <SelectItem key={option.value} item={option.value}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectItemGroup>
+            {scaleOptions.map((option) => (
+              <SelectItem key={option.value} item={option.value}>
+                {option.label}
+              </SelectItem>
             ))}
           </SelectContent>
         </SelectRoot>

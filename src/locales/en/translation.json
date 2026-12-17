@@ -643,11 +643,6 @@
     "scaleFixedNote": "Pan the map to choose the area. Zooming only changes the frame size.",
     "scaleAutoHelper": "The scale follows the map's zoom level.",
     "scaleFixedArea": "The page covers {{size}} on the ground.",
-    "scaleGroups": {
-      "detailed": "Detailed",
-      "topographic": "Topographic",
-      "overview": "Overview"
-    },
     "vectorTileFallbackWarning": "The nautical background map is not supported by the print service and will be replaced with nautical chart in the print.",
     "projectionWarning": "The print output will always be in UTM zone 33 (EPSG:25833), regardless of the selected map projection."
   },
