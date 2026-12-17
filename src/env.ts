@@ -63,13 +63,12 @@ const ATGCP1_PROD_LAYERS = {
   },
 };
 
-// All four topo styles: Standard + Forenklet from prod, Grå + Forenklet grå from dev (gray as
-// tnt-topo-qlr's dev graa; forenklet_graa is dev only). Used by previews and localhost.
+// All four topo styles: Standard, Grå and Forenklet from prod (Standard/Grå with their NP
+// twins via layers); Forenklet grå from dev, the only host serving it. Used by previews and localhost.
 const PREVIEW_TOPO_CACHE: layerProviderParameters['topoCache'] = {
   baseUrl: ATGCP1_PROD_URL,
   layers: ATGCP1_PROD_LAYERS,
   styles: {
-    norgeskart_gray: { baseUrl: ATGCP1_DEV_URL, layer: 'topo_graa' },
     norgeskart_forenklet: {
       baseUrl: ATGCP1_PROD_URL,
       layer: 'norgeskart_forenklet',
