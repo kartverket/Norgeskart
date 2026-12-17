@@ -74,7 +74,12 @@
     },
     "deleteSelection": "Remove selected",
     "end": "Done",
-    "save": "Save drawing",
+    "save": "Share drawing",
+    "saveToast": {
+      "success": "The URL has been updated and copied to the clipboard.",
+      "error": "The drawing could not be saved. Try again.",
+      "copyError": "The drawing is saved, but the link could not be copied. Copy the URL from the address bar."
+    },
     "size": {
       "label": "Stroke width",
       "pointLabel": "Point size",

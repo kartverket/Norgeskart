@@ -74,7 +74,12 @@
     },
     "deleteSelection": "Fjern valgte",
     "end": "Ferdig",
-    "save": "Lagre tegning",
+    "save": "Del tegning",
+    "saveToast": {
+      "success": "URL-en er oppdatert og kopiert til utklippstavlen.",
+      "error": "Tegningen kunne ikke lagres. Prøv igjen.",
+      "copyError": "Tegningen er lagret, men lenken kunne ikke kopieres. Kopier URL-en fra adressefeltet."
+    },
     "size": {
       "label": "Linjetykkelse",
       "pointLabel": "Punktstørrelse",
