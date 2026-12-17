@@ -28,7 +28,11 @@ import { isVectorTileLayer } from '../../map/layers/backgroundLayers';
 import { backgroundLayerAtom } from '../../map/layers/config/backgroundLayers/atoms';
 import { isPrintDialogOpenAtom } from '../atoms';
 import { PrintBox } from './PrintBox';
-import { getExtentFromMap, printBoxLayoutAtom } from './atoms';
+import {
+  getExtentFromMap,
+  metersPerMapUnit,
+  printBoxLayoutAtom,
+} from './atoms';
 import { generateMapPdf } from './generateMapPdf';
 import { PrintLayout, usePrintCapabilities } from './usePrintCapabilities';
 
@@ -93,40 +97,47 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
   const [resolution, setResolution] = useState<number | undefined>(
     map?.getView().getResolution(),
   );
+  // Ground m per map unit at the centre: 1 in UTM, 1/cosh(y/R) in Web Mercator (lat-dependent).
+  const [mpu, setMpu] = useState(1);
 
-  // Fixed scale needs the live resolution; view is replaced on projection change.
+  // Live resolution + latitude; view is replaced on projection change.
   useEffect(() => {
     if (!map) return;
     let view = map.getView();
-    const update = () => setResolution(view.getResolution());
+    const update = () => {
+      setResolution(view.getResolution());
+      setMpu(metersPerMapUnit(map));
+    };
+    const events = ['change:resolution', 'change:center'] as const;
     const onViewChange = () => {
-      view.un('change:resolution', update);
+      events.forEach((e) => view.un(e, update));
       view = map.getView();
-      view.on('change:resolution', update);
+      events.forEach((e) => view.on(e, update));
       update();
     };
-    view.on('change:resolution', update);
+    events.forEach((e) => view.on(e, update));
     map.on('change:view', onViewChange);
     update();
     return () => {
-      view.un('change:resolution', update);
+      events.forEach((e) => view.un(e, update));
       map.un('change:view', onViewChange);
     };
   }, [map]);
+  const metersPerPx = resolution ? resolution * mpu : undefined;
 
   const formatOptions = getFormatOptions(layouts);
   const selectedLayout = getSelectedLayout(layouts, format, orientation);
 
   const printScale = fixedScale
     ? fixedScale
-    : selectedLayout?.width && selectedLayout.width > 0 && screenScale
+    : selectedLayout?.width && selectedLayout.width > 0 && metersPerPx
       ? Math.round(
-          screenScale * (layout.widthPx / selectedLayout.width) * (72 / 96),
+          (layout.widthPx * metersPerPx) /
+            (selectedLayout.width * PT_TO_METERS),
         )
       : undefined;
 
-  // Ground size of the page at the fixed scale, in projection units — the same units
-  // generateMapPdf divides by to get its scale, so the PDF lands on exactly 1:fixedScale.
+  // Ground size of the page at the fixed scale, in metres.
   const pageW = selectedLayout?.width;
   const pageH = selectedLayout?.height;
   const groundW = fixedScale && pageW ? fixedScale * pageW * PT_TO_METERS : 0;
@@ -135,21 +146,23 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
   useEffect(() => {
     if (!selectedLayout) return;
 
-    if (groundW && groundH && resolution) {
-      setPrintBoxLayout({
-        widthPx: Math.round(groundW / resolution),
-        heightPx: Math.round(groundH / resolution),
-      });
-      return;
-    }
-
     const layoutScale = LAYOUT_SCALE[selectedLayout.name] || 1;
-
-    setPrintBoxLayout({
-      widthPx: Math.round((selectedLayout.width || 0) * layoutScale),
-      heightPx: Math.round((selectedLayout.height || 0) * layoutScale),
-    });
-  }, [selectedLayout, setPrintBoxLayout, groundW, groundH, resolution]);
+    const next =
+      groundW && groundH && metersPerPx
+        ? {
+            widthPx: Math.round(groundW / metersPerPx),
+            heightPx: Math.round(groundH / metersPerPx),
+          }
+        : {
+            widthPx: Math.round((selectedLayout.width || 0) * layoutScale),
+            heightPx: Math.round((selectedLayout.height || 0) * layoutScale),
+          };
+    setPrintBoxLayout((prev) =>
+      prev.widthPx === next.widthPx && prev.heightPx === next.heightPx
+        ? prev
+        : next,
+    );
+  }, [selectedLayout, setPrintBoxLayout, groundW, groundH, metersPerPx]);
 
   // On picking a scale/format: zoom to the closest level where the whole page fits.
   useEffect(() => {
@@ -157,10 +170,11 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
     const size = map.getSize();
     if (!size) return;
     const view = map.getView();
-    const needed = Math.max(
-      groundW / (size[0] * FIT_FRACTION),
-      groundH / (size[1] * FIT_FRACTION),
-    );
+    const needed =
+      Math.max(
+        groundW / (size[0] * FIT_FRACTION),
+        groundH / (size[1] * FIT_FRACTION),
+      ) / metersPerMapUnit(map);
     // direction 1 = round towards zooming out, so the box never overflows
     view.setResolution(view.getConstrainedResolution(needed, 1));
   }, [map, groundW, groundH]);
@@ -187,15 +201,15 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
   })();
 
   const handlePrint = async () => {
-    // Fixed scale: exact ground size, not the pixel-rounded box, so the PDF says 1:fixedScale.
     const center = map.getView().getCenter();
+    const unit = metersPerMapUnit(map);
     const printBoxExtent =
       groundW && groundH && center
         ? [
-            center[0] - groundW / 2,
-            center[1] - groundH / 2,
-            center[0] + groundW / 2,
-            center[1] + groundH / 2,
+            center[0] - groundW / unit / 2,
+            center[1] - groundH / unit / 2,
+            center[0] + groundW / unit / 2,
+            center[1] + groundH / unit / 2,
           ]
         : getExtentFromMap(map, layout);
     if (!selectedLayout || !printBoxExtent) return;
@@ -212,6 +226,7 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
       layout: selectedLayout,
       backgroundLayer,
       extent: printBoxExtent,
+      scale: fixedScale ?? undefined,
       onSuccess: () => {
         ph.capture('print_extent_complete', {
           format,
