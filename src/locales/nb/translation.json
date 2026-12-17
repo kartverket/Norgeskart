@@ -643,6 +643,9 @@
     },
     "scale": "Utskriftsmålestokk",
     "scaleNote": "Skjermens målestokk er 1 : {{screenScale}}. Avviket skyldes at papir (72 pt/tomme) og skjerm (96 px/tomme) bruker ulike referanseverdier for pikselstørrelse.",
+    "scaleSelectLabel": "Målestokk",
+    "scaleAuto": "Tilpass til skjermen",
+    "scaleFixedNote": "Rammen viser hva som kommer med på arket i valgt målestokk. Flytt kartet for å velge utsnitt; zoom endrer bare rammens størrelse.",
     "vectorTileFallbackWarning": "Nautisk bakgrunnskart støttes ikke av utskriftstjenesten og erstattes med sjøkart oppdatert EFS i utskriften.",
     "projectionWarning": "Utskriften vil alltid være i UTM-sone 33 (EPSG:25833), uavhengig av valgt kartprojeksjon."
   },
