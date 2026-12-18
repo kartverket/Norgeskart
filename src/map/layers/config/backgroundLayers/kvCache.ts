@@ -9,9 +9,8 @@ const KvCacheProvider: LayerProvider = {
     '/v1/service?Request=GetCapabilities&Service=WMTS',
 };
 
-// Old cache.kartverket.no Standard/gråtone, offered next to the new norgeskart_* ("Beta").
+// Old cache.kartverket.no raster. Its Standard ('topo') and gråtone ('topograatone') are gone:
+// links to them open norgeskart_standard / norgeskart_gray (backgroundLayers.ts legacyIdMap).
 export const KvCacheBackgroundLayers: BackgroundLayer[] = [
-  { type: 'WMTS', layerName: 'topo', provider: KvCacheProvider },
-  { type: 'WMTS', layerName: 'topograatone', provider: KvCacheProvider },
   { type: 'WMTS', layerName: 'toporaster', provider: KvCacheProvider },
 ];
