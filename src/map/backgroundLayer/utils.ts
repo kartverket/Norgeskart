@@ -7,14 +7,15 @@ const backgroundLayerOrder = new Map<BackgroundLayerName, number>([
   ['norgeskart_gray', 2],
   ['norgeskart_forenklet', 3],
   ['norgeskart_forenklet_gray', 4],
-  ['toporaster', 5],
-  ['sjokartraster', 6],
-  ['nautical-background', 7],
-  ['oceanicelectronic', 8],
-  ['Nibcache_web_mercator_v2', 9],
-  ['Nibcache_UTM32_EUREF89_v2', 10],
-  ['Nibcache_UTM33_EUREF89_v2', 11],
-  ['Nibcache_UTM35_EUREF89_v2', 12],
+  ['topo-vector', 5],
+  ['toporaster', 6],
+  ['sjokartraster', 7],
+  ['nautical-background', 8],
+  ['oceanicelectronic', 9],
+  ['Nibcache_web_mercator_v2', 10],
+  ['Nibcache_UTM32_EUREF89_v2', 11],
+  ['Nibcache_UTM33_EUREF89_v2', 12],
+  ['Nibcache_UTM35_EUREF89_v2', 13],
 ]);
 
 // Not offered in the picker; still configured so old ?backgroundLayer= links keep working.

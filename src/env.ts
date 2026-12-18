@@ -37,6 +37,10 @@ type layerProviderParameters = {
     // Forenklet styles only appear when set here.
     styles?: Partial<Record<TopoStyle, { baseUrl: string; layer: string }>>;
   };
+  topoVectorMartin: {
+    baseUrl: string;
+    styleBaseUrl: string;
+  };
 };
 
 // Internal hosts: the themes only load on the Kartverket network.
@@ -120,6 +124,10 @@ const LOCAL_ENV: Env = {
     },
     topoRgis: RGIS_DEV,
     topoCache: TOPO_CACHE,
+    topoVectorMartin: {
+      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
+      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
+    },
   },
   envName: 'local',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -153,6 +161,10 @@ const DEV_ENV: Env = {
       baseUrl: 'https://kart.api.kartverket.no',
       layers: KART_API_LAYERS,
     },
+    topoVectorMartin: {
+      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
+      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
+    },
   },
   envName: 'dev',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -183,6 +195,10 @@ const PROD_ENV: Env = {
     },
     topoRgis: { fargeUrl: '', graaUrl: '', forenkletUrl: '' },
     topoCache: TOPO_CACHE,
+    topoVectorMartin: {
+      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
+      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
+    },
   },
   envName: 'prod',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',

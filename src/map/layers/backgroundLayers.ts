@@ -1,5 +1,5 @@
 export type WMSLayerName = 'oceanicelectronic' | 'sjokartraster';
-export type VectorTileLayerName = 'nautical-background';
+export type VectorTileLayerName = 'nautical-background' | 'topo-vector';
 export type EmptyLayerName = 'empty';
 export type WMTSLayerName =
   | 'toporaster'
@@ -26,6 +26,7 @@ export const mapLegacyBackgroundLayerId = (
     topo: 'norgeskart_standard',
     '1003': 'norgeskart_gray',
     topograatone: 'norgeskart_gray',
+    topo_forenklet: 'norgeskart_forenklet',
     '1004': 'toporaster',
     '1002': 'Nibcache_UTM33_EUREF89_v2',
     '1009': 'oceanicelectronic',
@@ -38,5 +39,5 @@ export const mapLegacyBackgroundLayerId = (
 export const isVectorTileLayer = (
   layerName: string,
 ): layerName is VectorTileLayerName => {
-  return layerName === 'nautical-background';
+  return layerName === 'nautical-background' || layerName === 'topo-vector';
 };

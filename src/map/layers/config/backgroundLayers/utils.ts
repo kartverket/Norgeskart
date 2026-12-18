@@ -1,4 +1,4 @@
-import MapLibreLayer from '@geoblocks/ol-maplibre-layer/lib/MapLibreLayer';
+import type MapLibreLayer from '@geoblocks/ol-maplibre-layer/lib/MapLibreLayer';
 import { getDefaultStore } from 'jotai';
 import { setWorkerUrl } from 'maplibre-gl';
 // `?worker&url` (not plain `?url`) routes the file through Vite's worker
@@ -13,6 +13,7 @@ import TileWMS from 'ol/source/TileWMS';
 import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS';
 import { getUrlParameter } from '../../../../shared/utils/urlUtils';
 import { mapAtom } from '../../../atoms';
+import { createMapLibreLayer } from './createMapLibreLayer';
 import { nibTileLoadFunction } from './loadFunctions';
 import {
   BackgroundLayer,
@@ -181,16 +182,20 @@ export const getWMTSLayer = async (
   }
 };
 
-export const getVectorTileLayer = (layerConfig: VectorTileBackgroundLayer) => {
-  const layer = new MapLibreLayer({
-    mapLibreOptions: {
-      style: layerConfig.styleUrl,
-    },
-    properties: {
-      id: `bg.${layerConfig.layerName}`,
-      isVectorTile: true,
-    },
-  });
+export const getVectorTileLayer = async (
+  layerConfig: VectorTileBackgroundLayer,
+) => {
+  // resolveStyle builds the style from a fetch + reconcile against the tile
+  // server; without it MapLibre loads styleUrl itself.
+  const style = layerConfig.resolveStyle
+    ? await layerConfig.resolveStyle()
+    : layerConfig.styleUrl;
+
+  const layer = createMapLibreLayer(
+    { style },
+    `bg.${layerConfig.layerName}`,
+    layerConfig.requiredProjection !== 'EPSG:3857',
+  );
 
   // TODO(ol-maplibre-layer): Remove this workaround after upgrading
   // `@geoblocks/ol-maplibre-layer` to a version that correctly exposes source
@@ -256,7 +261,7 @@ export const getLayerFromConfig = async (
     return await getWMTSLayer(layerConfig, projection);
   }
   if (layerConfig.type === 'VectorTile') {
-    return getVectorTileLayer(layerConfig);
+    return await getVectorTileLayer(layerConfig);
   }
   if (layerConfig.type === 'WMS') {
     return getWMSLayer(layerConfig);

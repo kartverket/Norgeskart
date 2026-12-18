@@ -200,7 +200,7 @@
         },
         "mapNames": {
           "backgroundMaps": {
-            "empty": "No background",
+            "empty": "No map",
             "Nibcache_UTM32_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
             "Nibcache_UTM33_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
             "Nibcache_UTM35_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
@@ -215,11 +215,11 @@
             "norgeskart_forenklet_gray": "Muted (grey)",
             "topo": "Standard",
             "topograatone": "Standard (grey)",
+            "topo-vector": "Topo vector (test)",
             "topoProd": "Topographic",
             "toporaster": "Paper Map",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
-            "Basisdata_NP_Basiskart_JanMayen_WMTS_25833": "Jan Mayen",
-            "empty": "No map"
+            "Basisdata_NP_Basiskart_JanMayen_WMTS_25833": "Jan Mayen"
           },
           "shortBackgroundMaps": {
             "Nibcache_web_mercator_v2": "Aerial",
@@ -332,6 +332,29 @@
               "removeall": "Remove all"
             }
           }
+        },
+        "style": {
+          "button": "Change appearance",
+          "color": "Colour",
+          "original": "Default",
+          "width": "Line width",
+          "widths": {
+            "thin": "Thin",
+            "normal": "Normal",
+            "thick": "Thick"
+          },
+          "show": "Show on map",
+          "reset": "Reset",
+          "colors": {
+            "black": "Black",
+            "white": "White",
+            "red": "Red",
+            "orange": "Orange",
+            "yellow": "Yellow",
+            "green": "Green",
+            "blue": "Blue",
+            "purple": "Purple"
+          }
         }
       }
     },
@@ -368,6 +391,56 @@
       "backgroundLayer": {
         "label": "Map",
         "new": "Beta"
+      }
+    },
+    "hover": {
+      "types": {
+        "airport": "Airport",
+        "address": "Address",
+        "reef": "Reef",
+        "dryingArea": "Drying area",
+        "breakwater": "Breakwater",
+        "seaHazard": "Hazard at sea",
+        "shoal": "Shoal",
+        "depthContour": "Depth contour",
+        "sounding": "Depth",
+        "road": "Road",
+        "trail": "Trail",
+        "maritimeBorder": "Maritime border",
+        "natureReserve": "Nature reserve",
+        "firingRange": "Firing range",
+        "commons": "Commons",
+        "protectedArea": "Protected area",
+        "municipality": "Municipality",
+        "county": "County",
+        "natureProtection": "Protected nature area",
+        "nationalPark": "National park",
+        "landscapeProtection": "Protected landscape",
+        "marineProtection": "Marine protected area",
+        "naturalMonument": "Natural monument",
+        "wildlifeProtection": "Wildlife sanctuary",
+        "plantProtection": "Plant sanctuary",
+        "plantWildlifeProtection": "Plant and wildlife sanctuary",
+        "biotopeProtection": "Biotope protection"
+      },
+      "fields": {
+        "iata": "IATA",
+        "icao": "ICAO",
+        "owner": "Owner",
+        "roadType": "Type",
+        "kind": "Type",
+        "county": "County",
+        "countyNumber": "County number",
+        "municipalityNumber": "Municipality number",
+        "protectedSince": "Protected since"
+      },
+      "close": "Close",
+      "chip": {
+        "start": "Interactive map data",
+        "startDescription": "Choose in Map details what you want to be able to point at on the map",
+        "label": "Point at:",
+        "description": "Point to see names, click for details. Change the selection in Map details.",
+        "zoomIn": "zoom in"
       }
     }
   },

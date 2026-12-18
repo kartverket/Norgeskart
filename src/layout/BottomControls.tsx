@@ -11,6 +11,7 @@ import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { displayCompassOverlayAtom, useMagneticNorthAtom } from '../map/atoms';
 import { ProjectionSettings } from '../settings/map/ProjectionSettings';
+import { HoverStatusChip } from './HoverStatusChip';
 
 export const BottomControls = () => {
   const { t } = useTranslation();
@@ -53,6 +54,14 @@ export const BottomControls = () => {
             </SwitchRoot>
           </Box>
         </Tooltip>
+      </Flex>
+      <Flex
+        alignItems="center"
+        pr={1}
+        borderRight="1px solid"
+        borderColor="gray.200"
+      >
+        <HoverStatusChip />
       </Flex>
       <Flex alignItems="center" gap={0.5} pr={1}>
         <ProjectionSettings />

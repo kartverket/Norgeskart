@@ -205,7 +205,7 @@
         },
         "mapNames": {
           "backgroundMaps": {
-            "empty": "Ingen bakgrunn",
+            "empty": "Ingen kart",
             "Nibcache_UTM32_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
             "Nibcache_UTM33_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
             "Nibcache_UTM35_EUREF89_v2": "$t(map.settings.layers.mapNames.backgroundMaps.Nibcache_web_mercator_v2)",
@@ -220,11 +220,11 @@
             "norgeskart_forenklet_gray": "Dempa (grå)",
             "topo": "Standard",
             "topograatone": "Standard (grå)",
+            "topo-vector": "Topo vektor (test)",
             "topoProd": "Topografisk",
             "toporaster": "Papirkart",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
-            "Basisdata_NP_Basiskart_JanMayen_WMTS_25833": "Jan Mayen",
-            "empty": "Ingen kart"
+            "Basisdata_NP_Basiskart_JanMayen_WMTS_25833": "Jan Mayen"
           },
           "shortBackgroundMaps": {
             "Nibcache_web_mercator_v2": "Flyfoto",
@@ -337,6 +337,29 @@
               "removeall": "Fjern alle"
             }
           }
+        },
+        "style": {
+          "button": "Endre utsjånad",
+          "color": "Farge",
+          "original": "Standard",
+          "width": "Linjebreidd",
+          "widths": {
+            "thin": "Tynn",
+            "normal": "Normal",
+            "thick": "Tjukk"
+          },
+          "show": "Vis i kartet",
+          "reset": "Tilbakestill",
+          "colors": {
+            "black": "Svart",
+            "white": "Kvit",
+            "red": "Raud",
+            "orange": "Oransje",
+            "yellow": "Gul",
+            "green": "Grøn",
+            "blue": "Blå",
+            "purple": "Lilla"
+          }
         }
       }
     },
@@ -373,6 +396,56 @@
       "backgroundLayer": {
         "label": "Kart",
         "new": "Beta"
+      }
+    },
+    "hover": {
+      "types": {
+        "airport": "Lufthamn",
+        "address": "Adresse",
+        "reef": "Skjer",
+        "dryingArea": "Tørrfall",
+        "breakwater": "Molo",
+        "seaHazard": "Fare i sjøen",
+        "shoal": "Grunne",
+        "depthContour": "Djupnekurve",
+        "sounding": "Djupn",
+        "road": "Veg",
+        "trail": "Sti",
+        "maritimeBorder": "Maritim grense",
+        "natureReserve": "Naturreservat",
+        "firingRange": "Skytefelt",
+        "commons": "Allmenning",
+        "protectedArea": "Verneområde",
+        "municipality": "Kommune",
+        "county": "Fylke",
+        "natureProtection": "Naturvernområde",
+        "nationalPark": "Nasjonalpark",
+        "landscapeProtection": "Landskapsvernområde",
+        "marineProtection": "Marint verneområde",
+        "naturalMonument": "Naturminne",
+        "wildlifeProtection": "Dyrelivsfreding",
+        "plantProtection": "Plantelivsfreding",
+        "plantWildlifeProtection": "Plante- og dyrelivsfreding",
+        "biotopeProtection": "Biotopvern"
+      },
+      "fields": {
+        "iata": "IATA",
+        "icao": "ICAO",
+        "owner": "Eigar",
+        "roadType": "Type",
+        "kind": "Type",
+        "county": "Fylke",
+        "countyNumber": "Fylkesnummer",
+        "municipalityNumber": "Kommunenummer",
+        "protectedSince": "Verna"
+      },
+      "close": "Lukk",
+      "chip": {
+        "start": "Interaktive kartdata",
+        "startDescription": "Vel i Kartdetaljar kva du vil kunne peike på i kartet",
+        "label": "Peik på:",
+        "description": "Peik for å sjå namn, klikk for detaljar. Endre utvalet i Kartdetaljar.",
+        "zoomIn": "zoom inn"
       }
     }
   },
