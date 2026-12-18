@@ -29,12 +29,12 @@ export const BackgroundLayerPopover = () => {
     layer.startsWith('Nibcache_'),
   );
   const preferredLayers: BackgroundLayerName[] = [
-    'topo',
     'norgeskart_standard',
     ...(flyfotoLayer ? [flyfotoLayer] : []),
     'toporaster',
-    'topograatone',
     'norgeskart_gray',
+    'norgeskart_forenklet',
+    'norgeskart_forenklet_gray',
   ];
   const orderedLayers = [
     ...preferredLayers.filter((layer) => backgroundLayers.includes(layer)),
@@ -120,9 +120,7 @@ export const BackgroundLayerPopover = () => {
                   ? 'Nibcache_web_mercator_v2'
                   : layerName === 'norgeskart_standard'
                     ? 'topo'
-                    : layerName === 'norgeskart_gray'
-                      ? 'topograatone'
-                      : layerName
+                    : layerName
               }`,
               {
                 defaultValue: t(

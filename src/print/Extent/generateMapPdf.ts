@@ -179,18 +179,25 @@ const buildBackgroundPrintLayer = (
 
   if (
     backgroundLayer === 'norgeskart_standard' ||
-    backgroundLayer === 'norgeskart_gray'
+    backgroundLayer === 'norgeskart_gray' ||
+    backgroundLayer === 'norgeskart_forenklet' ||
+    backgroundLayer === 'norgeskart_forenklet_gray'
   ) {
-    const ENV = getEnv();
+    const topoCache = getEnv().layerProviderParameters.topoCache;
+    const style =
+      backgroundLayer === 'norgeskart_standard'
+        ? undefined
+        : topoCache.styles?.[backgroundLayer];
     return {
-      baseURL: ENV.layerProviderParameters.topoCache.baseUrl + '/service',
+      baseURL: (style?.baseUrl ?? topoCache.baseUrl) + '/service',
       customParams: { TRANSPARENT: 'true' },
       style: 'default',
       imageFormat: 'image/png',
       layer:
-        backgroundLayer === 'norgeskart_standard'
-          ? ENV.layerProviderParameters.topoCache.layers.standard
-          : ENV.layerProviderParameters.topoCache.layers.gray,
+        style?.layer ??
+        (backgroundLayer === 'norgeskart_standard'
+          ? topoCache.layers.standard
+          : topoCache.layers.gray),
       opacity: 1,
       type: 'WMTS',
       dimensions: null,
