@@ -356,6 +356,9 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             </Text>
           </Stack>
         )}
+        <Alert status="info" mt={4}>
+          {t('printExtent.scalePrintSettings')}
+        </Alert>
       </Box>
       <Box
         position="sticky"
