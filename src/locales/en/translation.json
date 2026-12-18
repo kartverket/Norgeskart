@@ -640,6 +640,12 @@
     },
     "scale": "Print scale",
     "scaleNote": "The screen scale is 1 : {{screenScale}}. The difference is because paper (72 pt/inch) and screen (96 px/inch) use different reference values for pixel size.",
+    "scaleSelectLabel": "Scale",
+    "scaleAuto": "Fit to screen",
+    "scaleFixedNote": "Pan the map to choose the area. Zooming only changes the frame size.",
+    "scaleAutoHelper": "The scale follows the map's zoom level.",
+    "scaleFixedArea": "The page covers {{size}} on the ground.",
+    "scalePrintSettings": "For the map scale to be correct, select “Actual size” or “100%” in the print settings. Do not select “Fit to page”.",
     "vectorTileFallbackWarning": "The nautical background map is not supported by the print service and will be replaced with nautical chart in the print.",
     "projectionWarning": "The print output will always be in UTM zone 33 (EPSG:25833), regardless of the selected map projection."
   },

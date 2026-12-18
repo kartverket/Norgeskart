@@ -21,6 +21,7 @@ import {
   getThemeLayerById,
   themeLayerConfig,
 } from '../../map/layers/themeLayerConfigApi';
+import { metersPerMapUnit } from './atoms';
 import type { Layer, Matrix, WmsLayer } from './printApi';
 import { Payload, pollPdfStatus, requestPdfGeneration } from './printApi';
 import { PrintLayout } from './usePrintCapabilities';
@@ -34,6 +35,8 @@ type GenerateMapPdfProps = {
   layout: PrintLayout;
   backgroundLayer: BackgroundLayerName;
   extent: number[];
+  // Fixed print scale denominator; else derived from the extent width.
+  scale?: number;
   onSuccess: () => void;
   onError: (msg: string) => void;
 };
@@ -231,6 +234,7 @@ export const generateMapPdf = async ({
   layout,
   backgroundLayer,
   extent,
+  scale: fixedScale,
   onSuccess,
   onError,
 }: GenerateMapPdfProps) => {
@@ -251,11 +255,14 @@ export const generateMapPdf = async ({
     const rotation = map.getView().getRotation() || 0;
     const rotationDegrees = (rotation * 180) / Math.PI;
     const PT_TO_METERS = 0.0254 / 72; // 1 typographic point in meters
-    const extentWidthMeters = Math.abs(extent[2] - extent[0]);
+    // Map units → ground metres (Web Mercator units are 1/cos(lat) m).
+    const extentWidthMeters =
+      Math.abs(extent[2] - extent[0]) * metersPerMapUnit(map, center);
     const scale =
-      layout.width && layout.width > 0
+      fixedScale ??
+      (layout.width && layout.width > 0
         ? Math.round(extentWidthMeters / (layout.width * PT_TO_METERS))
-        : 25000;
+        : 25000);
 
     const layers: Layer[] = [buildBackgroundPrintLayer(backgroundLayer, map)];
 

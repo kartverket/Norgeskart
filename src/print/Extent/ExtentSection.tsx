@@ -27,7 +27,11 @@ import { isVectorTileLayer } from '../../map/layers/backgroundLayers';
 import { backgroundLayerAtom } from '../../map/layers/config/backgroundLayers/atoms';
 import { isPrintDialogOpenAtom } from '../atoms';
 import { PrintBox } from './PrintBox';
-import { getExtentFromMap, printBoxLayoutAtom } from './atoms';
+import {
+  getExtentFromMap,
+  metersPerMapUnit,
+  printBoxLayoutAtom,
+} from './atoms';
 import { generateMapPdf } from './generateMapPdf';
 import { PrintLayout, usePrintCapabilities } from './usePrintCapabilities';
 
@@ -53,6 +57,17 @@ const getSelectedLayout = (
   );
 };
 
+// Fixed print scales (as in Norgeskart3's print menu). 'auto' = box fitted to the screen,
+// scale follows the zoom level.
+const PRINT_SCALES = [
+  250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000,
+  1000000, 2500000,
+];
+const AUTO_SCALE = 'auto';
+const PT_TO_METERS = 0.0254 / 72; // layout width/height are in pt
+// Max share of the map viewport the box may cover after zooming to fit a fixed scale.
+const FIT_FRACTION = 0.85;
+
 // Used to scale down the layout size for better fit on screen.
 const LAYOUT_SCALE: Record<string, number> = {
   '1_A4_portrait': 0.9,
@@ -75,35 +90,130 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
   const [format, setFormat] = useState('A4');
   const [orientation, setOrientation] = useState('portrait');
   const [loading, setLoading] = useState(false);
+  // null = auto (scale derived from the screen); else fixed denominator, box follows zoom
+  const [fixedScale, setFixedScale] = useState<number | null>(null);
+  const [resolution, setResolution] = useState<number | undefined>(
+    map?.getView().getResolution(),
+  );
+  // Ground m per map unit at the centre: 1 in UTM, 1/cosh(y/R) in Web Mercator (lat-dependent).
+  const [mpu, setMpu] = useState(1);
+
+  // Live resolution + latitude; view is replaced on projection change.
+  useEffect(() => {
+    if (!map) return;
+    let view = map.getView();
+    const update = () => {
+      setResolution(view.getResolution());
+      setMpu(metersPerMapUnit(map));
+    };
+    const events = ['change:resolution', 'change:center'] as const;
+    const onViewChange = () => {
+      events.forEach((e) => view.un(e, update));
+      view = map.getView();
+      events.forEach((e) => view.on(e, update));
+      update();
+    };
+    events.forEach((e) => view.on(e, update));
+    map.on('change:view', onViewChange);
+    update();
+    return () => {
+      events.forEach((e) => view.un(e, update));
+      map.un('change:view', onViewChange);
+    };
+  }, [map]);
+  const metersPerPx = resolution ? resolution * mpu : undefined;
 
   const formatOptions = getFormatOptions(layouts);
   const selectedLayout = getSelectedLayout(layouts, format, orientation);
 
-  const printScale =
-    selectedLayout?.width && selectedLayout.width > 0 && screenScale
+  const printScale = fixedScale
+    ? fixedScale
+    : selectedLayout?.width && selectedLayout.width > 0 && metersPerPx
       ? Math.round(
-          screenScale * (layout.widthPx / selectedLayout.width) * (72 / 96),
+          (layout.widthPx * metersPerPx) /
+            (selectedLayout.width * PT_TO_METERS),
         )
       : undefined;
+
+  // Ground size of the page at the fixed scale, in metres.
+  const pageW = selectedLayout?.width;
+  const pageH = selectedLayout?.height;
+  const groundW = fixedScale && pageW ? fixedScale * pageW * PT_TO_METERS : 0;
+  const groundH = fixedScale && pageH ? fixedScale * pageH * PT_TO_METERS : 0;
 
   useEffect(() => {
     if (!selectedLayout) return;
 
     const layoutScale = LAYOUT_SCALE[selectedLayout.name] || 1;
+    const next =
+      groundW && groundH && metersPerPx
+        ? {
+            widthPx: Math.round(groundW / metersPerPx),
+            heightPx: Math.round(groundH / metersPerPx),
+          }
+        : {
+            widthPx: Math.round((selectedLayout.width || 0) * layoutScale),
+            heightPx: Math.round((selectedLayout.height || 0) * layoutScale),
+          };
+    setPrintBoxLayout((prev) =>
+      prev.widthPx === next.widthPx && prev.heightPx === next.heightPx
+        ? prev
+        : next,
+    );
+  }, [selectedLayout, setPrintBoxLayout, groundW, groundH, metersPerPx]);
 
-    setPrintBoxLayout({
-      widthPx: Math.round((selectedLayout.width || 0) * layoutScale),
-      heightPx: Math.round((selectedLayout.height || 0) * layoutScale),
-    });
-  }, [selectedLayout, setPrintBoxLayout]);
+  // On picking a scale/format: zoom to the closest level where the whole page fits.
+  useEffect(() => {
+    if (!map || !groundW || !groundH) return;
+    const size = map.getSize();
+    if (!size) return;
+    const view = map.getView();
+    const needed =
+      Math.max(
+        groundW / (size[0] * FIT_FRACTION),
+        groundH / (size[1] * FIT_FRACTION),
+      ) / metersPerMapUnit(map);
+    // direction 1 = round towards zooming out, so the box never overflows
+    view.setResolution(view.getConstrainedResolution(needed, 1));
+  }, [map, groundW, groundH]);
+
+  const scaleOptions = [
+    { value: AUTO_SCALE, label: t('printExtent.scaleAuto') },
+    ...PRINT_SCALES.map((s) => ({
+      value: String(s),
+      label: `1 : ${s.toLocaleString('no-NO')}`,
+    })),
+  ];
+
+  // "9,8 × 13,4 km" / "71 × 99 m": page footprint on the ground at the fixed scale.
+  const groundSize = (() => {
+    if (!groundW || !groundH) return null;
+    const km = Math.max(groundW, groundH) >= 1000;
+    const fmt = (m: number) =>
+      (km ? m / 1000 : m).toLocaleString('no-NO', {
+        maximumFractionDigits: km && m < 100000 ? 1 : 0,
+      });
+    return `${fmt(groundW)} × ${fmt(groundH)} ${km ? 'km' : 'm'}`;
+  })();
 
   const handlePrint = async () => {
-    const printBoxExtent = getExtentFromMap(map, layout);
+    const center = map.getView().getCenter();
+    const unit = metersPerMapUnit(map);
+    const printBoxExtent =
+      groundW && groundH && center
+        ? [
+            center[0] - groundW / unit / 2,
+            center[1] - groundH / unit / 2,
+            center[0] + groundW / unit / 2,
+            center[1] + groundH / unit / 2,
+          ]
+        : getExtentFromMap(map, layout);
     if (!selectedLayout || !printBoxExtent) return;
 
     ph.capture('print_extent_initiated', {
       format,
       orientation,
+      scale: fixedScale ?? AUTO_SCALE,
     });
     await generateMapPdf({
       map,
@@ -112,6 +222,7 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
       layout: selectedLayout,
       backgroundLayer,
       extent: printBoxExtent,
+      scale: fixedScale ?? undefined,
       onSuccess: () => {
         ph.capture('print_extent_complete', {
           format,
@@ -202,9 +313,39 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             </Stack>
           </RadioGroup>
         </Box>
-        <Separator mt={4} mb={4} />
-        {printScale && (
+        <Separator mt={4} />
+        <SelectRoot
+          mt={4}
+          collection={createListCollection({ items: scaleOptions })}
+          value={[fixedScale ? String(fixedScale) : AUTO_SCALE]}
+          onValueChange={(details) => {
+            const v = details.value[0];
+            if (!v) return;
+            setFixedScale(v === AUTO_SCALE ? null : Number(v));
+          }}
+        >
+          <SelectLabel fontSize="sm" fontWeight="semibold" mb={2}>
+            {t('printExtent.scaleSelectLabel')}
+          </SelectLabel>
+          <SelectTrigger width="100%" maxWidth="280px">
+            <SelectValueText />
+          </SelectTrigger>
+          <SelectContent>
+            {scaleOptions.map((option) => (
+              <SelectItem key={option.value} item={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </SelectRoot>
+        <Text fontSize="sm" color="gray.600" mt={2} aria-live="polite">
+          {fixedScale && groundSize
+            ? `${t('printExtent.scaleFixedArea', { size: groundSize })} ${t('printExtent.scaleFixedNote')}`
+            : t('printExtent.scaleAutoHelper')}
+        </Text>
+        {printScale && !fixedScale && (
           <Stack alignItems="flex-start" gap={1}>
+            <Separator mt={4} mb={3} width="100%" />
             <Text fontSize="sm" fontWeight="bold">
               {t('printExtent.scale')}: 1 : {printScale.toLocaleString('no-NO')}
             </Text>
@@ -215,6 +356,9 @@ export const ExtentSection = ({ onCancel }: ExtentSectionProps) => {
             </Text>
           </Stack>
         )}
+        <Alert status="info" mt={4}>
+          {t('printExtent.scalePrintSettings')}
+        </Alert>
       </Box>
       <Box
         position="sticky"
