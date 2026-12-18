@@ -74,7 +74,12 @@
     },
     "deleteSelection": "Remove selected",
     "end": "Done",
-    "save": "Save drawing",
+    "save": "Share drawing",
+    "saveToast": {
+      "success": "The URL has been updated and copied to the clipboard.",
+      "error": "The drawing could not be saved. Try again.",
+      "copyError": "The drawing is saved, but the link could not be copied. Copy the URL from the address bar."
+    },
     "size": {
       "label": "Stroke width",
       "pointLabel": "Point size",
@@ -109,7 +114,8 @@
         "label": "Copy coordinates",
         "label_geo": "Copy as DD",
         "toast": {
-          "title": "Copy coordinates as decimal degrees (e.g., 62.0515257, 5.2972102)"
+          "title": "Copy coordinates as decimal degrees (e.g., 62.0515257, 5.2972102)",
+          "error": "Could not copy coordinates"
         }
       },
       "copyDMS": {
@@ -133,7 +139,7 @@
     "in": "in",
     "makeMap": "Make map",
     "metersAboveSeaLevel": "m.a.s.l.",
-    "metersAboveSeaLevelTooltip": "Meters above sealevel, estimated using interpolation",
+    "estimatedByInterpolation": "estimated using interpolation",
     "municipality": "Municipality",
     "placeinfo": "Facts about placename",
     "propertyInfo": "Property information",
@@ -155,6 +161,10 @@
   "map": {
     "contextmenu": {
       "items": {
+        "coordinates": {
+          "label": "Copy coordinates",
+          "copied": "Coordinates copied"
+        },
         "rettikartet": {
           "dialog": {
             "category": {
@@ -200,9 +210,11 @@
             "sjokartraster": "Nautical Chart updated EFS",
             "topo_2025": "Topo 2025",
             "norgeskart_standard": "Standard",
-            "norgeskart_gray": "Standard (greyscale)",
+            "norgeskart_gray": "Standard (grey)",
+            "norgeskart_forenklet": "Muted",
+            "norgeskart_forenklet_gray": "Muted (grey)",
             "topo": "Standard",
-            "topograatone": "Standard (greyscale)",
+            "topograatone": "Standard (grey)",
             "topoProd": "Topographic",
             "toporaster": "Paper Map",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
@@ -216,7 +228,7 @@
             "sjokartraster": "Chart EFS",
             "topo": "Standard",
             "topo_2025": "Topo 2025",
-            "topograatone": "Greyscale",
+            "topograatone": "Grey",
             "topoProd": "Topo",
             "toporaster": "Paper map",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
@@ -301,7 +313,7 @@
           "lockedByLayer": "Projection is locked to Web Mercator by nautical background map",
           "popover": {
             "title": "Coordinate refereance system",
-            "body": "Select a coordinate refereance system to use. Different systems are accurate in different parts of the country. We recomend using UTM 33 if you are unsure."
+            "body": "Coordinate reference systems have varying accuracy in different parts of the country. Select UTM 33 if you are unsure."
           },
           "showAllProjections": "Show more coordinatesystems"
         },

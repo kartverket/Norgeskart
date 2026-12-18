@@ -3,10 +3,10 @@ import { allConfiguredBackgroundLayers } from '../layers/config/backgroundLayers
 import { ProjectionIdentifier } from '../projections/types';
 
 const backgroundLayerOrder = new Map<BackgroundLayerName, number>([
-  ['topo', 1],
-  ['norgeskart_standard', 2],
-  ['topograatone', 3],
-  ['norgeskart_gray', 4],
+  ['norgeskart_standard', 1],
+  ['norgeskart_gray', 2],
+  ['norgeskart_forenklet', 3],
+  ['norgeskart_forenklet_gray', 4],
   ['toporaster', 5],
   ['sjokartraster', 6],
   ['nautical-background', 7],
@@ -19,14 +19,16 @@ const backgroundLayerOrder = new Map<BackgroundLayerName, number>([
 
 // Not offered in the picker; still configured so old ?backgroundLayer= links keep working.
 const hiddenBackgroundLayers: ReadonlySet<BackgroundLayerName> = new Set([
+  'empty',
   'Basisdata_NP_Basiskart_Svalbard_WMTS_25833',
   'Basisdata_NP_Basiskart_JanMayen_WMTS_25833',
 ]);
 
-// Shown with a "New" badge in the background layer picker.
+// Shown with a "Beta" badge in the background layer picker. Standard and Grå are the regular
+// backgrounds now (their cache.kartverket.no twins are gone), so no badge.
 export const newBackgroundLayers: ReadonlySet<BackgroundLayerName> = new Set([
-  'norgeskart_standard',
-  'norgeskart_gray',
+  'norgeskart_forenklet',
+  'norgeskart_forenklet_gray',
 ]);
 
 const sortBackgroundLayers = (

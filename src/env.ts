@@ -1,5 +1,3 @@
-import { BackgroundLayerName } from './map/layers/backgroundLayers';
-
 type layerProviderParameters = {
   norgeIBilder: {
     baseUrl: string;
@@ -35,6 +33,9 @@ type layerProviderParameters = {
       // at the North Pole): norway_25833 stops just north of Svalbard. Unset = not served.
       np?: { standard: string; standard2x: string; gray: string };
     };
+    // Per-style host + WMTS layer, overriding baseUrl/layers (TOPO_CACHE mixes prod and dev)
+    // Forenklet styles only appear when set here.
+    styles?: Partial<Record<TopoStyle, { baseUrl: string; layer: string }>>;
   };
 };
 
@@ -45,18 +46,43 @@ const RGIS_DEV = {
   forenkletUrl: 'https://tnt-rgis-forenklet.atgcp1-dev.kartverket-intern.cloud',
 };
 
+export type TopoStyle =
+  'norgeskart_gray' | 'norgeskart_forenklet' | 'norgeskart_forenklet_gray';
+
 const KART_API_LAYERS = {
   standard: 'norgeskart_standard',
   standard2x: 'norgeskart_standard_2x',
   gray: 'norgeskart_gray',
 };
 
-// MapProxy on atgcp1-dev (kart.atgcp1-dev.kartverket.cloud): legacy topo* names.
-const ATGCP1_DEV_LAYERS = {
-  standard: 'topo',
-  standard2x: 'topo_2x',
-  gray: 'topo_graa',
-  np: { standard: 'topo_np', standard2x: 'topo_np_2x', gray: 'topo_graa_np' },
+// hosts: atgcp1-prod serves norgeskart_*; atgcp1-dev serves the legacy topo* names and is
+// the only one with forenklet_graa.
+const ATGCP1_PROD_URL = 'https://kart.atgcp1-prod.kartverket.cloud';
+const ATGCP1_DEV_URL = 'https://kart.atgcp1-dev.kartverket.cloud';
+const ATGCP1_PROD_LAYERS = {
+  ...KART_API_LAYERS,
+  np: {
+    standard: 'norgeskart_standard_np',
+    standard2x: 'norgeskart_standard_np_2x',
+    gray: 'norgeskart_gray_np',
+  },
+};
+
+// All four topo styles: Standard and Grå (with their NP twins) from prod, both Forenklet
+// styles from dev. Used by prod, test, previews and localhost.
+const TOPO_CACHE: layerProviderParameters['topoCache'] = {
+  baseUrl: ATGCP1_PROD_URL,
+  layers: ATGCP1_PROD_LAYERS,
+  styles: {
+    norgeskart_forenklet: {
+      baseUrl: ATGCP1_DEV_URL,
+      layer: 'topo_forenklet',
+    },
+    norgeskart_forenklet_gray: {
+      baseUrl: ATGCP1_DEV_URL,
+      layer: 'topo_forenklet_graa',
+    },
+  },
 };
 
 type EnvName = 'local' | 'dev' | 'test' | 'prod';
@@ -68,8 +94,6 @@ type Env = {
   usePostHog: boolean;
   layerProviderParameters: layerProviderParameters;
   envName: EnvName;
-  // Background when the URL names none (?backgroundLayer= / legacy layers= win).
-  defaultBackgroundLayer: BackgroundLayerName;
 };
 
 const LOCAL_ENV: Env = {
@@ -95,14 +119,9 @@ const LOCAL_ENV: Env = {
       baseUrl: 'https://geodata.npolar.no',
     },
     topoRgis: RGIS_DEV,
-    topoCache: {
-      // Same MapProxy as test.norgeskart.no (kart.api is unreliable for local testing).
-      baseUrl: 'https://kart.atgcp1-dev.kartverket.cloud',
-      layers: ATGCP1_DEV_LAYERS,
-    },
+    topoCache: TOPO_CACHE,
   },
   envName: 'local',
-  defaultBackgroundLayer: 'topo',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
   printApiUrl: 'https://testapi.norgeskart.no',
 };
@@ -136,7 +155,6 @@ const DEV_ENV: Env = {
     },
   },
   envName: 'dev',
-  defaultBackgroundLayer: 'topo',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
   printApiUrl: 'https://testapi.norgeskart.no',
 };
@@ -164,26 +182,28 @@ const PROD_ENV: Env = {
       baseUrl: 'https://geodata.npolar.no',
     },
     topoRgis: { fargeUrl: '', graaUrl: '', forenkletUrl: '' },
-    // Same rGIS-backed MapProxy as test.norgeskart.no; kart.api is unreliable (503).
-    topoCache: {
-      baseUrl: 'https://kart.atgcp1-dev.kartverket.cloud',
-      layers: ATGCP1_DEV_LAYERS,
-    },
+    topoCache: TOPO_CACHE,
   },
   envName: 'prod',
-  defaultBackgroundLayer: 'topo',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
   printApiUrl: 'https://api.norgeskart.no',
 };
 
-// test.norgeskart.no: prod settings plus the Topo rGIS theme layers (test-only tester),
-// opening on the new norgeskart_standard background.
+// test.norgeskart.no: prod settings plus the Topo rGIS theme layers (test-only tester).
 const TEST_ENV: Env = {
   ...PROD_ENV,
-  defaultBackgroundLayer: 'norgeskart_standard',
   layerProviderParameters: {
     ...PROD_ENV.layerProviderParameters,
     topoRgis: RGIS_DEV,
+  },
+};
+
+// norgeskart-preview-*: dev settings with all four topo styles.
+const PREVIEW_ENV: Env = {
+  ...DEV_ENV,
+  layerProviderParameters: {
+    ...DEV_ENV.layerProviderParameters,
+    topoCache: TOPO_CACHE,
   },
 };
 
@@ -205,7 +225,7 @@ const getEnv = (): Env => {
     return DEV_ENV;
   }
   if (previewRegex.test(domain)) {
-    return DEV_ENV;
+    return PREVIEW_ENV;
   }
   if (domain == 'test.norgeskart.no') {
     return TEST_ENV;

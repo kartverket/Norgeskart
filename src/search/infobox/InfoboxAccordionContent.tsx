@@ -68,7 +68,7 @@ export const InfoboxAccordionContent = () => {
           </AccordionItemTrigger>
           <AccordionItemContent>
             {placesNearby.map((place) => (
-              <Box key={place.placeNumber} mb={2} p={2}>
+              <Box key={place.placeNumber} mb={2} py={2}>
                 <PlaceInfo place={place} />
               </Box>
             ))}

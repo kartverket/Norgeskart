@@ -1,4 +1,3 @@
-import { getEnv } from './env';
 import {
   BackgroundLayerName,
   mapLegacyBackgroundLayerId,
@@ -73,7 +72,7 @@ export const processUrlParameters = () => {
   }
 
   const finalLayerName = (layerNameFromUrl ||
-    getEnv().defaultBackgroundLayer) as BackgroundLayerName;
+    'norgeskart_standard') as BackgroundLayerName;
   const newThemeLayers: string[] = [];
 
   removeUrlParameter('project');

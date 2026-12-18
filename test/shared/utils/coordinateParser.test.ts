@@ -355,6 +355,14 @@ describe('parseCoordinateInput', () => {
       expect(result?.projection).toBe('EPSG:25833');
     });
 
+    it('parses negative eastings with an explicit UTM projection', () => {
+      const result = parseCoordinateInput('-360404.20,6845388.17@EPSG:25835');
+      expect(result).not.toBeNull();
+      expect(result?.projection).toBe('EPSG:25835');
+      expect(result?.lon).toBeCloseTo(-360404.2, 2);
+      expect(result?.lat).toBeCloseTo(6845388.17, 2);
+    });
+
     it('parses with decimal comma in coordinates', () => {
       const result = parseCoordinateInput('242366.00,6736146.01@EPSG:25833');
       expect(result).not.toBeNull();

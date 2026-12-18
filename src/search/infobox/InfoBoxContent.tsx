@@ -85,6 +85,11 @@ export const InfoBoxContent = ({
           collapsible
           multiple
           defaultValue={['propertyInfo']}
+          css={{
+            '& [data-part="item-content"]': {
+              paddingInline: 0,
+            },
+          }}
         >
           <InfoboxAccordionContent />
         </AccordionRoot>

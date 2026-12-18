@@ -5,7 +5,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Klikk på linjalen i menyen nede til høgre. Vel om du vil måle ei linje eller ei flate. Klikk ein gong for å lage eit knekkpunkt. Klikk to gonger for å avslutte."
+        "text": "Klikk på linjalen i venstre sidepanel. Vel deretter om du vil måle ei lengd eller eit areal. Klikk deretter ein gong for å starte målinga, og to gonger for å avslutte."
       }
     ]
   },
@@ -20,10 +20,9 @@
       {
         "type": "list",
         "items": [
-          "Klikk på musepeikar-knappen øvst til høgre i teikneverktøyet.",
-          "Klikk på objektet du ønskjer å slette.",
-          "Når objektet blir stipla eller får svart omriss, er det valt.",
-          "Klikk på søppelkasseikonet for å slette objektet."
+          "Klikk på «rediger-knappen» i teiknefunksjonen.",
+          "Vel kva objekt du ønskjer å slette, ved å klikke på det.",
+          "Trykk til slutt «slett valde»."
         ]
       }
     ]
@@ -34,7 +33,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Høgdeprofil finn du under Lag kart» i hovudmenyen nedst. For å lage ein høgdeprofil klikkar du ein stad i kartet for å starte målinga, og deretter vel du kvar du vil avslutte."
+        "text": "Valet «høgdeprofil» finn du i venstre sidemeny. Klikk i kartet for å velje startpunkt før du dobbeltklikkar for å avslutte."
       }
     ]
   },
@@ -145,8 +144,12 @@
     "title": "Korleis deler eg kartutsnitt?",
     "content": [
       {
-        "type": "text",
-        "text": "Ved å trykkje på knappen «del kart» i menyen blir det generert ein unik URL. Denne lenkja inneheld utsnittet ditt og kan delast fritt."
+        "type": "list",
+        "items": [
+          "Klikk på «Kopier URL» i sidemenyen.",
+          "Ein unik URL blir generert automatisk.",
+          "Lenkja inneheld kartutsnittet ditt og kan delast med andre."
+        ]
       }
     ]
   },
@@ -156,7 +159,15 @@
     "content": [
       {
         "type": "text",
-        "text": "For å få med innhaldet i teikninga må du først lagre det du har gjort. Ved å trykkje på lagresymbolet nedst i teiknemenyen blir det generert ein unik URL. Når du har lagra, kan du dele kartet ved å trykkje på «del kart» i menyen eller ved å kopiere URL-en i søkjefeltet."
+        "text": "For å dele kart med teikningar må teikninga først lagrast."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Klikk på «lagre teikning» nedst i teiknemenyen.",
+          "Ein unik URL blir generert.",
+          "Del kartet via knappen «kopier URL» i sidemenyen eller kopier URL-en i søkjefeltet."
+        ]
       }
     ]
   },
@@ -166,13 +177,20 @@
     "content": [
       {
         "type": "text",
-        "text": "Du kan skrive ut kartet i A3- og A4-format. Vel «Skriv ut», og vel deretter format under «utsnitt»."
+        "text": "Kartet kan skrivast ut i både A3- og A4-format."
+      },
+      {
+        "type": "list",
+        "items": [
+          "Vel «Lag kart».",
+          "Vel ønskja format i boksen øvst i menyen."
+        ]
       }
     ]
   },
   {
     "category": "sharing",
-    "title": "Kvar kan eg lage nødplakat?",
+    "title": "Kan eg lage nødplakat?",
     "content": [
       {
         "type": "text",
@@ -195,7 +213,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Klikk på kartsymbolet nedst i høgre hjørne. Her kan du velje mellom ulike bakgrunnskart."
+        "text": "Klikk på kartsymbolet nedst i venstre hjørne. Her kan du velje mellom ulike bakgrunnskart. På mobile einingar finn du kartsymbolet øvst til venstre på sida."
       }
     ]
   },
@@ -205,7 +223,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Ja, det kan du. Klikk på posisjonssymbolet i sidemenyen nedst i høgre hjørne. Du blir då send til posisjonen din."
+        "text": "Ja, det kan du. Klikk på posisjonssymbolet nedst i høgre hjørne. Du blir då send til posisjonen din."
       }
     ]
   },
@@ -215,7 +233,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Ei god interaktiv teiknforklaring manglar dessverre for bakgrunnskarta. Vi vil arbeide for at dette blir tilgjengeleg i framtida. Når temakart er aktiverte, kan du vise teiknforklaringa ved å trykkje på «teiknforklaring» nedst i høgre hjørne. På mobil aktiverer du teiknforklaringa ved å trykkje på info-ikonet i sidemenyen."
+        "text": "Ei god interaktiv teiknforklaring manglar dessverre for bakgrunnskarta. Vi vil arbeide for at dette blir tilgjengeleg i framtida. Når temakart er aktiverte, kan du vise teiknforklaring ved å trykkje på «vis teiknforklaring» øvst i menyen."
       }
     ]
   },
@@ -231,21 +249,11 @@
   },
   {
     "category": "map",
-    "title": "Korleis aktiverer eg fullskjermsmodus?",
+    "title": "Kan eg aktivere fullskjermsmodus?",
     "content": [
       {
         "type": "text",
-        "text": "Verktøybanda nedst til høgre har fleire nyttige funksjonar: zoome, rotere kartet, vise posisjonen din – og ikkje minst fullskjermsmodus."
-      }
-    ]
-  },
-  {
-    "category": "map",
-    "title": "Gøym menyen med tastaturet",
-    "content": [
-      {
-        "type": "text",
-        "text": "Du kan gøyme og vise menyen ved å trykkje på «U»-tasten på tastaturet."
+        "text": "Nei, dette er ikkje mogleg i dagens versjon."
       }
     ]
   },
@@ -255,7 +263,11 @@
     "content": [
       {
         "type": "text",
-        "text": "Brukar du PC eller nettbrett, kan du velje ønskja målestokk langs den grøne linja nedst på sida. Vald målestokk blir tilpassa det næraste tilgjengelege zoomnivået i kartet. Den faktiske målestokken kan derfor avvike noko."
+        "text": "Nei, du kan ikkje velje ein bestemt målestokk i Norgeskart. Kartvisinga blir automatisk tilpassa storleiken og oppløysinga på skjermen når du zoomar inn og ut. Kartet vil derfor ikkje nødvendigvis bli vist i tradisjonelle, faste målestokkar."
+      },
+      {
+        "type": "text",
+        "text": "For å få ein peikepinn på avstandar og storleiksforhold kan du bruke målestokklinja som blir vist i kartet. Ho blir automatisk oppdatert når du zoomar, og viser alltid riktig avstand for den aktuelle kartvisinga."
       }
     ]
   },
@@ -265,7 +277,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Sjølve bakgrunnskartet er sett saman av biletfliser og er derfor statisk. Du kan leggje til temadata ved å velje frå «temakart» i menyen."
+        "text": "Sjølve bakgrunnskartet er sett saman av biletfliser og er derfor statisk. Du kan leggje til temadata ved å velje frå «kartdetaljar» i menyen."
       }
     ]
   },
@@ -294,7 +306,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Under temakart finn du eigedomsrelaterte tema som kan leggjast til kartet. Ved å klikke i kartet kjem det opp ei infoboks. Trykk på «Eigedomsinformasjon» for detaljar om eigedomen. Dersom du ønskjer fleire detaljar, kan du klikke på «Vis meir» for å bli send direkte til Eigedomsregisteret."
+        "text": "Under Kartdetaljar finn du eigedomsrelaterte tema som kan leggjast til kartet. Du kan òg finne informasjon om ein eigedom ved å klikke i kartet. Då får du opp grunnleggjande informasjon, samt ein lenkje til Eigedomsregisteret for fleire detaljar."
       }
     ]
   },

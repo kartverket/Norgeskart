@@ -11,6 +11,7 @@ import {
   PopoverRoot,
   PopoverTitle,
   PopoverTrigger,
+  toaster,
 } from '@kvib/react';
 import { Feature, FeatureCollection } from 'geojson';
 import { t } from 'i18next';
@@ -80,8 +81,9 @@ export const DrawControlFooter = ({
   const setIsImportDialogOpen = useSetAtom(isImportDialogOpenAtom);
 
   const [clearPopoverOpen, setClearPopoverOpen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
 
-  const onSaveFeatures = () => {
+  const onSaveFeatures = async () => {
     const drawnFeatures = getDrawnFeatures();
     const mapProjection = getMapProjectionCode();
 
@@ -117,11 +119,33 @@ export const DrawControlFooter = ({
       features: geometryWithStyle,
     } as FeatureCollection;
 
-    saveFeatures(collection).then((id) => {
-      if (id != null) {
-        setUrlParameter('drawing', id);
+    setIsSaving(true);
+    try {
+      const id = await saveFeatures(collection);
+      if (id == null) {
+        toaster.error({
+          title: t('draw.saveToast.error'),
+        });
+        return;
       }
-    });
+
+      setUrlParameter('drawing', id);
+
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        toaster.create({
+          title: t('draw.saveToast.success'),
+          duration: 3000,
+        });
+      } catch (error) {
+        console.error('Error copying drawing URL:', error);
+        toaster.warning({
+          title: t('draw.saveToast.copyError'),
+        });
+      }
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -239,10 +263,11 @@ export const DrawControlFooter = ({
             </PopoverRoot>
           </HStack>
           <Button
-            leftIcon="save"
+            leftIcon="share"
             size="sm"
             colorPalette="green"
             marginLeft="auto"
+            disabled={isSaving}
             onClick={onSaveFeatures}
           >
             {t('draw.save')}

@@ -4,7 +4,6 @@ import { atomEffect } from 'jotai-effect';
 import LayerGroup from 'ol/layer/Group';
 import TileLayer from 'ol/layer/Tile';
 import posthog from 'posthog-js';
-import { getEnv } from '../../../../env';
 import {
   getUrlParameter,
   setUrlParameter,
@@ -44,7 +43,7 @@ export const allConfiguredBackgroundLayers = [
 const getDefaultBackgroundLayer = (): BackgroundLayerName => {
   const layerNameFromUrl = getUrlParameter('backgroundLayer');
   const finalLayerName = (layerNameFromUrl ||
-    getEnv().defaultBackgroundLayer) as BackgroundLayerName;
+    'norgeskart_standard') as BackgroundLayerName;
   return finalLayerName;
 };
 

@@ -74,7 +74,12 @@
     },
     "deleteSelection": "Fjern valgte",
     "end": "Ferdig",
-    "save": "Lagre tegning",
+    "save": "Del tegning",
+    "saveToast": {
+      "success": "URL-en er oppdatert og kopiert til utklippstavlen.",
+      "error": "Tegningen kunne ikke lagres. Prøv igjen.",
+      "copyError": "Tegningen er lagret, men lenken kunne ikke kopieres. Kopier URL-en fra adressefeltet."
+    },
     "size": {
       "label": "Linjetykkelse",
       "pointLabel": "Punktstørrelse",
@@ -114,7 +119,8 @@
         "label": "Kopier koordinater",
         "label_geo": "Kopier som DD",
         "toast": {
-          "title": "Kopier koordinatene som desimalgrader (f.eks. 62.0515257, 5.2972102)"
+          "title": "Kopier koordinatene som desimalgrader (f.eks. 62.0515257, 5.2972102)",
+          "error": "Kunne ikke kopiere koordinatene"
         }
       },
       "copyDMS": {
@@ -138,7 +144,7 @@
     "in": "i",
     "makeMap": "Lag turkart",
     "metersAboveSeaLevel": "moh",
-    "metersAboveSeaLevelTooltip": "Meter over havet, estimert ved interpolasjon",
+    "estimatedByInterpolation": "estimert ved interpolasjon",
     "municipality": "Kommune",
     "placeinfo": "Stedsnavnfakta",
     "propertyInfo": "Eiendomsinformasjon",
@@ -160,6 +166,10 @@
   "map": {
     "contextmenu": {
       "items": {
+        "coordinates": {
+          "label": "Kopier koordinater",
+          "copied": "Koordinater kopiert"
+        },
         "rettikartet": {
           "dialog": {
             "category": {
@@ -205,9 +215,11 @@
             "sjokartraster": "Sjøkart oppdatert EFS",
             "topo_2025": "Topo 2025",
             "norgeskart_standard": "Standard",
-            "norgeskart_gray": "Standard (gråtone)",
+            "norgeskart_gray": "Standard (grå)",
+            "norgeskart_forenklet": "Dempet",
+            "norgeskart_forenklet_gray": "Dempet (grå)",
             "topo": "Standard",
-            "topograatone": "Standard (gråtone)",
+            "topograatone": "Standard (grå)",
             "topoProd": "Topografisk",
             "toporaster": "Papirkart",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
@@ -221,7 +233,7 @@
             "sjokartraster": "Sjøkart EFS",
             "topo": "Standard",
             "topo_2025": "Topo 2025",
-            "topograatone": "Gråtone",
+            "topograatone": "Grå",
             "topoProd": "Topo",
             "toporaster": "Papirkart",
             "Basisdata_NP_Basiskart_Svalbard_WMTS_25833": "Svalbard",
@@ -306,7 +318,7 @@
           "lockedByLayer": "Projeksjon er låst til Webmercator av nautisk bakgrunnskart",
           "popover": {
             "title": "Koordinatreferansesystem",
-            "body": "Velg et koordinatreferansesystem. Forskjellige systemer har forskjellige nøyaktighet i ulike deler av landet. Vi anbefaler UTM 33 hvis du er usikker."
+            "body": "Koordinatsystemer har ulik nøyaktighet i ulike deler av landet. Velg UTM 33 hvis du er usikker."
           },
           "showAllProjections": "Vis flere koordinatsystemer"
         },
