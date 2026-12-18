@@ -46,7 +46,6 @@ export const useHoverOverlay = () => {
         map.addLayer(created.layer);
         setAvailable(true);
       })
-      // Our vector tiles are internal: the map works without them.
       .catch((error) => console.warn('Hover overlay not available', error));
     return () => {
       cancelled = true;

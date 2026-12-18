@@ -43,6 +43,11 @@ type layerProviderParameters = {
   };
 };
 
+const TOPO_VECTOR_MARTIN = {
+  baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket.cloud',
+  styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket.cloud',
+};
+
 // Internal hosts: the themes only load on the Kartverket network.
 const RGIS_DEV = {
   fargeUrl: 'https://tnt-rgis.atgcp1-dev.kartverket-intern.cloud',
@@ -124,10 +129,7 @@ const LOCAL_ENV: Env = {
     },
     topoRgis: RGIS_DEV,
     topoCache: TOPO_CACHE,
-    topoVectorMartin: {
-      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
-      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
-    },
+    topoVectorMartin: TOPO_VECTOR_MARTIN,
   },
   envName: 'local',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -161,10 +163,7 @@ const DEV_ENV: Env = {
       baseUrl: 'https://kart.api.kartverket.no',
       layers: KART_API_LAYERS,
     },
-    topoVectorMartin: {
-      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
-      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
-    },
+    topoVectorMartin: TOPO_VECTOR_MARTIN,
   },
   envName: 'dev',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -195,10 +194,7 @@ const PROD_ENV: Env = {
     },
     topoRgis: { fargeUrl: '', graaUrl: '', forenkletUrl: '' },
     topoCache: TOPO_CACHE,
-    topoVectorMartin: {
-      baseUrl: 'https://tnt-martin.atgcp1-dev.kartverket-intern.cloud',
-      styleBaseUrl: 'https://tnt-kartclient.atgcp1-dev.kartverket-intern.cloud',
-    },
+    topoVectorMartin: TOPO_VECTOR_MARTIN,
   },
   envName: 'prod',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',

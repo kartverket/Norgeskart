@@ -19,8 +19,8 @@ import { STYLE_COLORS, WIDTH_SCALE } from '../../../src/map/layers/userStyles';
 
 describe('vector Kartdetaljer', () => {
   it('switches on the hover groups of the active entries only', () => {
-    expect(hoverGroupsFor(['vectorDepths', 'hikingTrails'])).toEqual(
-      new Set(['seaHazard', 'shoal', 'depthContour', 'sounding']),
+    expect(hoverGroupsFor(['vectorRoads', 'hikingTrails'])).toEqual(
+      new Set(['road']),
     );
     expect(hoverGroupsFor([])).toEqual(new Set());
   });
@@ -157,8 +157,6 @@ describe('tooltip texts', () => {
     },
     { objtype: 'Skytefelt', navn: 'x' },
     { objtype: 'Allmenning', navn: 'x' },
-    { objtype: 'Skjær' },
-    { objtype: 'Tørrfall' },
     { objtype: 'Molo' },
     {
       navn: 'x',
@@ -175,7 +173,6 @@ describe('tooltip texts', () => {
       kommunenummer: '1',
       fylkesnavn: 'x',
       fylkesnummer: '1',
-      dybde: 1,
     },
   ];
   const produced = HOVER_GROUPS.flatMap((group) =>
@@ -210,11 +207,11 @@ describe('user styles', () => {
     expect(styles.road.display).toBe(false);
   });
 
-  it('styles every group of an entry the same way', () => {
+  it('applies a user style to the groups of its entry only', () => {
     const styles = groupStylesFor({
-      vectorDepths: { color: '#ffd600', width: 'thick', show: true },
+      vectorRoads: { color: '#ffd600', width: 'thick', show: true },
     });
-    for (const group of ['seaHazard', 'shoal', 'depthContour', 'sounding']) {
+    for (const group of hoverGroupsFor(['vectorRoads'])) {
       expect(styles[group]).toEqual({
         color: '#ffd600',
         widthScale: WIDTH_SCALE.thick,

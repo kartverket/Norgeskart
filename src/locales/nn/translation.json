@@ -402,13 +402,6 @@
       "types": {
         "airport": "Lufthamn",
         "address": "Adresse",
-        "reef": "Skjer",
-        "dryingArea": "Tørrfall",
-        "breakwater": "Molo",
-        "seaHazard": "Fare i sjøen",
-        "shoal": "Grunne",
-        "depthContour": "Djupnekurve",
-        "sounding": "Djupn",
         "road": "Veg",
         "trail": "Sti",
         "maritimeBorder": "Maritim grense",

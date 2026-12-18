@@ -7,8 +7,8 @@ import { HOVER_GROUPS } from '../backgroundLayers/hover';
 import type { GroupStyle } from '../backgroundLayers/hoverEngine';
 
 // Kartdetaljer backed by our own vector tiles (tnt-martin). Switching one on makes
-// its hover groups (backgroundLayers/hover.ts) hoverable and clickable. Martin is
-// internal-only, so the category is hidden when it can't be reached.
+// its hover groups (backgroundLayers/hover.ts) hoverable and clickable. The
+// category is hidden when Martin can't be reached.
 export const VECTOR_DATA_CATEGORY = 'vectorData';
 const GROUP_ID = 20;
 
@@ -16,7 +16,6 @@ export type VectorDataLayerName =
   | 'vectorMunicipalities'
   | 'vectorProtectedAreas'
   | 'vectorMaritimeBorders'
-  | 'vectorDepths'
   | 'vectorAddresses'
   | 'vectorRoads'
   | 'vectorTrails'
@@ -68,17 +67,6 @@ const ENTRIES: VectorEntry[] = [
       en: 'Maritime borders',
     },
     hoverGroups: ['maritime'],
-  },
-  {
-    id: 'vectorDepths',
-    short: { nb: 'Dybder', nn: 'Djupner', en: 'Depths' },
-    color: '#01579b',
-    name: {
-      nb: 'Dybder og farer i sjøen',
-      nn: 'Djupner og farar i sjøen',
-      en: 'Depths and hazards at sea',
-    },
-    hoverGroups: ['seaHazard', 'shoal', 'depthContour', 'sounding'],
   },
   {
     id: 'vectorAddresses',

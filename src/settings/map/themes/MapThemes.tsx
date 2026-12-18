@@ -97,7 +97,6 @@ export const MapThemes = () => {
   const setDisplayMapLegend = useSetAtom(displayMapLegendAtom);
   const hideBackground = useSetAtom(hideBackgroundForEconomicMapAtom);
   const restoreBackground = useSetAtom(restoreBackgroundAfterEconomicMapAtom);
-  // Our vector tiles are internal-only: without them these entries would do nothing.
   const vectorDataAvailable = useAtomValue(hoverAvailableAtom);
 
   const activeCount = activeLayerSet.size;

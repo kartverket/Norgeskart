@@ -402,13 +402,6 @@
       "types": {
         "airport": "Lufthavn",
         "address": "Adresse",
-        "reef": "Skjær",
-        "dryingArea": "Tørrfall",
-        "breakwater": "Molo",
-        "seaHazard": "Fare i sjøen",
-        "shoal": "Grunne",
-        "depthContour": "Dybdekurve",
-        "sounding": "Dybde",
         "road": "Veg",
         "trail": "Sti",
         "maritimeBorder": "Maritim grense",

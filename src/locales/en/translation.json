@@ -397,13 +397,6 @@
       "types": {
         "airport": "Airport",
         "address": "Address",
-        "reef": "Reef",
-        "dryingArea": "Drying area",
-        "breakwater": "Breakwater",
-        "seaHazard": "Hazard at sea",
-        "shoal": "Shoal",
-        "depthContour": "Depth contour",
-        "sounding": "Depth",
         "road": "Road",
         "trail": "Trail",
         "maritimeBorder": "Maritime border",

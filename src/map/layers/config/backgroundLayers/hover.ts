@@ -91,14 +91,6 @@ export const highlightFilter =
 export const kindOf = (group: Pick<HoverGroup, 'kind'>, source: string) =>
   typeof group.kind === 'function' ? group.kind(source) : group.kind;
 
-const byLokalid = (p: Properties) => ({
-  key: text(p.lokalid),
-  matches: (q: Properties) => q.lokalid === p.lokalid,
-});
-
-const metres = (value: unknown) =>
-  `${Number(value).toLocaleString('nb-NO', { maximumFractionDigits: 1 })} m`;
-
 // Only signposted numbers: kommunal, private and forest road numbers are internal.
 const ROAD_PREFIX: Record<string, string> = {
   E: 'E',
@@ -193,18 +185,6 @@ const TRAIL_SCALES = ['n1000', 'n500', 'n250', 'n100', 'n50'];
 
 const isMarkedTrail = (p: Properties) => p.rutemerking === 'JA';
 
-const SEA_HAZARD_TYPES: Record<string, string> = {
-  Skjær: 'reef',
-  Tørrfall: 'dryingArea',
-  Molo: 'breakwater',
-};
-
-const SEA_HAZARD_KINDS: Record<string, HoverKind> = {
-  dybdedata_skjer: 'circle',
-  dybdedata_torrfall: 'fill',
-  dybdedata_molo: 'line',
-};
-
 // Listed in priority order: small targets first, or the areas under them would take every hit.
 export const HOVER_GROUPS: HoverGroup[] = [
   {
@@ -243,65 +223,6 @@ export const HOVER_GROUPS: HoverGroup[] = [
       label:
         `${text(p.adressenavn)} ${text(p.nummer)}${text(p.bokstav)}`.trim(),
       type: 'address',
-    }),
-  },
-  {
-    id: 'seaHazard',
-    kind: (source) => SEA_HAZARD_KINDS[source] ?? 'circle',
-    sources: Object.keys(SEA_HAZARD_KINDS),
-    sourceLayer: (source) => source,
-    color: () => '#bf360c',
-    minzoom: 11,
-    display: true,
-    describe: (p) => ({
-      ...byLokalid(p),
-      key: `seaHazard|${text(p.lokalid)}`,
-      label: text(p.objtype),
-      type: SEA_HAZARD_TYPES[text(p.objtype)] ?? 'seaHazard',
-    }),
-  },
-  {
-    id: 'shoal',
-    kind: 'circle',
-    sources: ['dybdedata_grunne'],
-    sourceLayer: (source) => source,
-    color: () => '#01579b',
-    minzoom: 12,
-    describe: (p) => ({
-      ...byLokalid(p),
-      key: `shoal|${text(p.lokalid)}`,
-      label: metres(p.dybde),
-      type: 'shoal',
-    }),
-  },
-  {
-    id: 'depthContour',
-    kind: 'line',
-    sources: ['dybdedata_dybdekurve'],
-    sourceLayer: (source) => source,
-    color: () => '#0277bd',
-    minzoom: 11,
-    // A contour is one depth however many pieces it's drawn in.
-    describe: (p) => ({
-      key: `depthContour|${text(p.dybde)}`,
-      matches: (q) => q.dybde === p.dybde,
-      label: metres(p.dybde),
-      type: 'depthContour',
-    }),
-  },
-  // Soundings are dense: on a contour line the contour wins, between them the sounding.
-  {
-    id: 'sounding',
-    kind: 'circle',
-    sources: ['dybdedata_dybdepunkt'],
-    sourceLayer: (source) => source,
-    color: () => '#01579b',
-    minzoom: 13,
-    describe: (p) => ({
-      ...byLokalid(p),
-      key: `sounding|${text(p.lokalid)}`,
-      label: metres(p.dybde),
-      type: 'sounding',
     }),
   },
   {

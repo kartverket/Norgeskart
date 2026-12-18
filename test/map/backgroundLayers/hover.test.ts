@@ -239,21 +239,7 @@ describe('batch 1 groups', () => {
     expect(e6.matches({ vegkategori: 'R', vegnummer: 6 })).toBe(false);
   });
 
-  it('writes depths in metres with a decimal comma, the kind in the type', () => {
-    const shoal = group('shoal').describe({ dybde: 0.6, lokalid: 'a' }, 14);
-    expect([shoal.type, shoal.label]).toEqual(['shoal', '0,6 m']);
-    expect(
-      group('sounding').describe({ dybde: 12, lokalid: 'b' }, 14).label,
-    ).toBe('12 m');
-    expect(group('depthContour').describe({ dybde: 10 }, 12).type).toBe(
-      'depthContour',
-    );
-  });
-
-  it('types sea hazards and protected areas by what they are', () => {
-    expect(
-      group('seaHazard').describe({ objtype: 'Skjær', lokalid: 'c' }, 12).type,
-    ).toBe('reef');
+  it('types protected areas by what they are', () => {
     expect(
       group('protected').describe(
         { objtype: 'Skytefelt', navn: 'Regionfelt' },
@@ -262,20 +248,13 @@ describe('batch 1 groups', () => {
     ).toBe('firingRange');
   });
 
-  it('draws each sea hazard archive as its own geometry', () => {
-    const hazards = group('seaHazard');
-    expect(kindOf(hazards, 'dybdedata_skjer')).toBe('circle');
-    expect(kindOf(hazards, 'dybdedata_torrfall')).toBe('fill');
-    expect(kindOf(hazards, 'dybdedata_molo')).toBe('line');
+  it('lets a group draw each archive as its own geometry', () => {
+    const mixed = {
+      kind: (source: string) => (source === 'points' ? 'circle' : 'line'),
+    } as const;
+    expect(kindOf(mixed, 'points')).toBe('circle');
+    expect(kindOf(mixed, 'lines')).toBe('line');
     expect(kindOf(group('kommune'), 'n50_adm_kommune_flate')).toBe('fill');
-  });
-
-  it('ranks shoals over contours, and contours over soundings', () => {
-    const sounding = hit('sounding');
-    const contour = hit('depthContour');
-    const shoal = hit('shoal');
-    expect(pickFeature([sounding, contour, shoal])).toBe(shoal);
-    expect(pickFeature([sounding, contour])).toBe(contour);
   });
 
   it('prefers addresses over roads, and roads over the kommune', () => {
