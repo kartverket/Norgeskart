@@ -27,7 +27,7 @@ type layerProviderParameters = {
       // at the North Pole): norway_25833 stops just north of Svalbard. Unset = not served.
       np?: { standard: string; standard2x: string; gray: string };
     };
-    // Per-style host + WMTS layer, overriding baseUrl/layers (preview mixes prod and dev)
+    // Per-style host + WMTS layer, overriding baseUrl/layers (TOPO_CACHE mixes prod and dev)
     // Forenklet styles only appear when set here.
     styles?: Partial<Record<TopoStyle, { baseUrl: string; layer: string }>>;
   };
@@ -42,16 +42,8 @@ const KART_API_LAYERS = {
   gray: 'norgeskart_gray',
 };
 
-// MapProxy on atgcp1-dev (kart.atgcp1-dev.kartverket.cloud): legacy topo* names.
-const ATGCP1_DEV_LAYERS = {
-  standard: 'topo',
-  standard2x: 'topo_2x',
-  gray: 'topo_graa',
-  np: { standard: 'topo_np', standard2x: 'topo_np_2x', gray: 'topo_graa_np' },
-};
-
-// hosts: atgcp1-prod serves norgeskart_* (standard, gray, forenklet); atgcp1-dev
-// serves topo* and is the only one with forenklet_graa.
+// hosts: atgcp1-prod serves norgeskart_*; atgcp1-dev serves the legacy topo* names and is
+// the only one with forenklet_graa.
 const ATGCP1_PROD_URL = 'https://kart.atgcp1-prod.kartverket.cloud';
 const ATGCP1_DEV_URL = 'https://kart.atgcp1-dev.kartverket.cloud';
 const ATGCP1_PROD_LAYERS = {
@@ -63,15 +55,15 @@ const ATGCP1_PROD_LAYERS = {
   },
 };
 
-// All four topo styles: Standard, Grå and Forenklet from prod (Standard/Grå with their NP
-// twins via layers); Forenklet grå from dev, the only host serving it. Used by previews and localhost.
-const PREVIEW_TOPO_CACHE: layerProviderParameters['topoCache'] = {
+// All four topo styles: Standard and Grå (with their NP twins) from prod, both Forenklet
+// styles from dev. Used by prod, test, previews and localhost.
+const TOPO_CACHE: layerProviderParameters['topoCache'] = {
   baseUrl: ATGCP1_PROD_URL,
   layers: ATGCP1_PROD_LAYERS,
   styles: {
     norgeskart_forenklet: {
-      baseUrl: ATGCP1_PROD_URL,
-      layer: 'norgeskart_forenklet',
+      baseUrl: ATGCP1_DEV_URL,
+      layer: 'topo_forenklet',
     },
     norgeskart_forenklet_gray: {
       baseUrl: ATGCP1_DEV_URL,
@@ -113,7 +105,7 @@ const LOCAL_ENV: Env = {
     npolar: {
       baseUrl: 'https://geodata.npolar.no',
     },
-    topoCache: PREVIEW_TOPO_CACHE,
+    topoCache: TOPO_CACHE,
   },
   envName: 'local',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -174,11 +166,7 @@ const PROD_ENV: Env = {
     npolar: {
       baseUrl: 'https://geodata.npolar.no',
     },
-    // Same rGIS-backed MapProxy as test.norgeskart.no; kart.api is unreliable (503).
-    topoCache: {
-      baseUrl: 'https://kart.atgcp1-dev.kartverket.cloud',
-      layers: ATGCP1_DEV_LAYERS,
-    },
+    topoCache: TOPO_CACHE,
   },
   envName: 'prod',
   heightDataApiUrl: 'https://hoydedata.no/arcgis/rest',
@@ -193,7 +181,7 @@ const PREVIEW_ENV: Env = {
   ...DEV_ENV,
   layerProviderParameters: {
     ...DEV_ENV.layerProviderParameters,
-    topoCache: PREVIEW_TOPO_CACHE,
+    topoCache: TOPO_CACHE,
   },
 };
 

@@ -184,7 +184,6 @@ const buildBackgroundPrintLayer = (
     backgroundLayer === 'norgeskart_forenklet_gray'
   ) {
     const topoCache = getEnv().layerProviderParameters.topoCache;
-    // Styles overrides (preview) carry their own host and layer.
     const style =
       backgroundLayer === 'norgeskart_standard'
         ? undefined
