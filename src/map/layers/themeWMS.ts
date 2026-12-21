@@ -72,8 +72,8 @@ type OutdoorsLifeLayerName =
   | 'routeInfoPoints'
   | 'waterTrails'
   | 'slopeMap'
-  | 'slopeAndRunoutAreaMap';
-type FactsLayerName = 'osloMarkaBorder';
+  | 'slopeAndRunoutAreaMap'
+  | 'osloMarkaBorder';
 
 type SjoLayerName =
   | 'sjoAnkerplasser'
@@ -121,7 +121,6 @@ type ConfigThemeLayerName =
 export type ThemeLayerName =
   | PropertyLayerName
   | OutdoorsLifeLayerName
-  | FactsLayerName
   | HistoricalMapsLayerName
   | StedsnavnLayerName
   | ConfigThemeLayerName

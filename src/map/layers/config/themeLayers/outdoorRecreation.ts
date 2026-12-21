@@ -1,4 +1,7 @@
+import { getEnv } from '../../../../env';
 import { ThemeLayerConfig } from '../../themeLayerConfigApi';
+
+const env = getEnv();
 
 export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
   categories: [
@@ -141,6 +144,20 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       queryable: true,
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
+    },
+    {
+      id: 'osloMarkaBorder',
+      name: {
+        nb: 'Markagrensen',
+        nn: 'Markagrensa',
+        en: 'Oslo Marka border',
+      },
+      layers: 'Markagrensen',
+      categoryId: 'outdoorRecreation',
+      wmsUrl: env.layerProviderParameters.geoNorgeWMS.baseUrl + '.markagrensen',
+      groupid: 5,
+      legacyId: 'norgeskart.1026',
+      queryable: false,
     },
   ],
 };

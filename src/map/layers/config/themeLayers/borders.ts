@@ -50,20 +50,6 @@ export const borderConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
-      id: 'osloMarkaBorder',
-      name: {
-        nb: 'Markagrensen',
-        nn: 'Markagrensa',
-        en: 'Oslo Marka border',
-      },
-      layers: 'Markagrensen',
-      categoryId: 'administrative_borders',
-      wmsUrl: env.layerProviderParameters.geoNorgeWMS.baseUrl + '.markagrensen',
-      groupid: 3,
-      legacyId: 'norgeskart.1026',
-      queryable: false,
-    },
-    {
       id: 'countyBorders',
       name: {
         nb: 'Fylkesgrenser',
