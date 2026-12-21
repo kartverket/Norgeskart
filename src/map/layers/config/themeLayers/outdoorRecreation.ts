@@ -6,9 +6,9 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       id: 'outdoorRecreation',
       groupid: 5,
       name: {
-        nb: 'Tur- og friluftsruter',
-        nn: 'Tur- og friluftsruter',
-        en: 'Hiking and outdoor routes',
+        nb: 'Natur- og friluftsliv',
+        nn: 'Natur- og friluftsliv',
+        en: 'Nature and outdoor recreation',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.friluftsruter2',
     },

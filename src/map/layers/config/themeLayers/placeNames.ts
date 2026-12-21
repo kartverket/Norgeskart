@@ -3,16 +3,6 @@ import { ThemeLayerConfig } from '../../themeLayerConfigApi';
 export const placeNamesConfig: ThemeLayerConfig = {
   categories: [
     {
-      id: 'placeNames',
-      groupid: 1,
-      name: {
-        nb: 'Stedsnavn',
-        nn: 'Stadnamn',
-        en: 'Place names',
-      },
-      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-    },
-    {
       id: 'placeNameLanguages',
       groupid: 8,
       name: {
@@ -21,7 +11,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Language',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-      parentId: 'placeNames',
+      parentId: 'borders',
     },
     {
       id: 'placeNameTypes',
@@ -32,7 +22,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Name type',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-      parentId: 'placeNames',
+      parentId: 'borders',
     },
     {
       id: 'placeNameRecentDecisions',
@@ -43,7 +33,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Decisions',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-      parentId: 'placeNames',
+      parentId: 'borders',
     },
     {
       id: 'placeNameWritingStatus',
@@ -54,7 +44,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Spelling status',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-      parentId: 'placeNames',
+      parentId: 'borders',
     },
     {
       id: 'placeNameCaseStatus',
@@ -65,7 +55,7 @@ export const placeNamesConfig: ThemeLayerConfig = {
         en: 'Place name status',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ssr2',
-      parentId: 'placeNames',
+      parentId: 'borders',
     },
   ],
   layers: [

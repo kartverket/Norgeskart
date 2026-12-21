@@ -6,9 +6,9 @@ export const propertyInfoConfig: ThemeLayerConfig = {
       id: 'propertyInfo',
       groupid: 30,
       name: {
-        nb: 'Eiendom',
-        nn: 'Eigedom',
-        en: 'Properties',
+        nb: 'Eiendom og adresser',
+        nn: 'Eigedom og adresser',
+        en: 'Properties and addresses',
       },
     },
     {

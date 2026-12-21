@@ -6,9 +6,9 @@ export const sjoConfig: ThemeLayerConfig = {
       id: 'sjo',
       groupid: 14,
       name: {
-        nb: 'Til sjøs',
-        nn: 'Til sjøs',
-        en: 'At Sea',
+        nb: 'Sjø og kyst',
+        nn: 'Sjø og kyst',
+        en: 'Sea and coast',
       },
     },
     {

@@ -10,6 +10,7 @@ export const historicalMapsConfig: ThemeLayerConfig = {
         nn: 'Historiske kart',
         en: 'Historical Maps',
       },
+      parentId: 'borders',
     },
   ],
   layers: [
