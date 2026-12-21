@@ -36,7 +36,8 @@ const LayerCardButton = ({
       variant="ghost"
       colorPalette="green"
       width="fit-content"
-      height="64px"
+      minHeight="64px"
+      height="auto"
       display="inline-flex"
       alignSelf="center"
       backgroundColor="transparent"
@@ -50,7 +51,8 @@ const LayerCardButton = ({
         _hover={{ backgroundColor: '#D0ECD6' }}
         borderRadius="md"
         width="84px"
-        height="64px"
+        minHeight="64px"
+        py={0.5}
         display="flex"
         alignItems="center"
         justifyContent="center"
@@ -78,7 +80,13 @@ const LayerCardButton = ({
               objectFit="cover"
             />
           </Box>
-          <Text fontSize="14px" textAlign="center" lineHeight="short" truncate>
+          <Text
+            maxWidth="80px"
+            fontSize="14px"
+            textAlign="center"
+            lineHeight="short"
+            whiteSpace="normal"
+          >
             {shortLabel ?? label}
           </Text>
         </VStack>
@@ -127,7 +135,7 @@ export const BackgroundLayerGrid = ({
   <SimpleGrid
     columns={columns}
     justifyItems="center"
-    gridAutoRows="64px"
+    gridAutoRows="auto"
     rowGap={0}
     columnGap={0}
     w={width}
