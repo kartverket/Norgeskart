@@ -80,6 +80,7 @@ type SjoLayerName =
   | 'sjoFartsgrenserFritidsfartoy'
   | 'sjoVrakOgHefter'
   | 'sjoFerdselsforbud'
+  | 'sjoMilitaereForbudsomraader'
   | 'sjoDybdedatakvalitetSjokart'
   | 'sjoIkkeSjomalt'
   | 'sjoFarligeBolger'

@@ -114,6 +114,22 @@ export const sjoConfig: ThemeLayerConfig = {
       infoFormat: 'application/geo+json',
       useLegendGraphic: true,
     },
+    {
+      id: 'sjoMilitaereForbudsomraader',
+      name: {
+        nb: 'Militære forbudsområder',
+        nn: 'Militære forbodsområde',
+        en: 'Military exclusion zones',
+      },
+      layers: 'militereforbudsomradesjo',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl:
+        'https://wms.geonorge.no/skwms1/wms.militereforbudsomradersjo',
+      queryable: true,
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
 
     // --- Dybdedatakvalitet layers ---
     {
