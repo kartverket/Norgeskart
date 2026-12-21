@@ -66,6 +66,7 @@ type StedsnavnLayerName =
 
 type PropertyLayerName = 'adresses' | 'buildings' | 'parcels';
 type OutdoorsLifeLayerName =
+  | 'protectedAreas'
   | 'hikingTrails'
   | 'routeInfoPoints'
   | 'waterTrails'
@@ -126,6 +127,7 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'adresses',
   'buildings',
   'parcels',
+  'protectedAreas',
   'hikingTrails',
   'routeInfoPoints',
   'waterTrails',
