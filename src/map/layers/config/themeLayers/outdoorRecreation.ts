@@ -15,22 +15,6 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
-      id: 'protectedAreas',
-      name: {
-        nb: 'Naturvernområder',
-        nn: 'Naturvernområde',
-        en: 'Protected areas',
-      },
-      layers: 'naturvern_omraade',
-      categoryId: 'outdoorRecreation',
-      groupid: 5,
-      wmsUrl:
-        'https://kart3.miljodirektoratet.no/arcgis/services/vern/MapServer/WMSServer',
-      queryable: true,
-      infoFormat: 'application/geo+json',
-      useLegendGraphic: true,
-    },
-    {
       id: 'hikingTrails',
       name: {
         nb: 'Fotruter',
@@ -125,6 +109,22 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       groupid: 5,
       queryable: false,
       noLegend: true,
+    },
+    {
+      id: 'protectedAreas',
+      name: {
+        nb: 'Naturvernområder',
+        nn: 'Naturvernområde',
+        en: 'Protected areas',
+      },
+      layers: 'naturvern_omraade',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/vern/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
     },
   ],
 };
