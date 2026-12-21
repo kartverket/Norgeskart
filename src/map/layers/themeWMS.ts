@@ -67,9 +67,7 @@ type StedsnavnLayerName =
 type PropertyLayerName = 'adresses' | 'buildings' | 'parcels';
 type OutdoorsLifeLayerName =
   | 'hikingTrails'
-  | 'skiingTrails'
   | 'routeInfoPoints'
-  | 'bikeTrails'
   | 'waterTrails';
 type FactsLayerName = 'osloMarkaBorder';
 
@@ -127,9 +125,7 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'buildings',
   'parcels',
   'hikingTrails',
-  'skiingTrails',
   'routeInfoPoints',
-  'bikeTrails',
   'waterTrails',
 ];
 

@@ -1,5 +1,4 @@
 import { borderConfig } from './config/themeLayers/borders';
-import { dekningConfig } from './config/themeLayers/dekning';
 import { fastmerkerLayerConfig } from './config/themeLayers/fastmerker';
 import { historicalMapsConfig } from './config/themeLayers/historicalMaps';
 import { outdoorRecreationLayerConfig } from './config/themeLayers/outdoorRecreation';
@@ -99,7 +98,6 @@ const getThemeLayerConfig = () => {
     tilgjengelighetConfig,
     placeNamesConfig,
     fastmerkerLayerConfig,
-    dekningConfig,
   ];
 
   for (const config of configs) {
