@@ -98,6 +98,22 @@ export const sjoConfig: ThemeLayerConfig = {
       queryable: true,
       useLegendGraphic: true,
     },
+    {
+      id: 'sjoFerdselsforbud',
+      name: {
+        nb: 'Ferdselsforbud',
+        nn: 'Ferdselsforbod',
+        en: 'Access restrictions',
+      },
+      layers: 'ferdselsforbud',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/vern_restriksjonsomraader/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
 
     // --- Dybdedatakvalitet layers ---
     {
