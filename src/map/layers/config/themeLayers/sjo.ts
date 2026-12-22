@@ -6,9 +6,9 @@ export const sjoConfig: ThemeLayerConfig = {
       id: 'sjo',
       groupid: 14,
       name: {
-        nb: 'Til sjøs',
-        nn: 'Til sjøs',
-        en: 'At Sea',
+        nb: 'Sjø og kyst',
+        nn: 'Sjø og kyst',
+        en: 'Sea and coast',
       },
     },
     {
@@ -54,6 +54,82 @@ export const sjoConfig: ThemeLayerConfig = {
     },
   ],
   layers: [
+    {
+      id: 'sjoFartsgrenserFritidsfartoy',
+      name: {
+        nb: 'Fartsgrenser for fritidsfartøy',
+        nn: 'Fartsgrenser for fritidsfartøy',
+        en: 'Speed limits for recreational vessels',
+      },
+      layers: 'layer_754',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://services.kystverket.no/wms.ashx',
+      queryable: true,
+      styles: 'en',
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'sjoVrakOgHefter',
+      name: {
+        nb: 'Vrak og hefter',
+        nn: 'Vrak og hefte',
+        en: 'Wrecks and obstructions',
+      },
+      layers: 'vrak_og_hefter_wms',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.vrak_hefter',
+      queryable: true,
+      useLegendGraphic: true,
+    },
+    {
+      id: 'sjoAnkerplasser',
+      name: {
+        nb: 'Ankerplasser',
+        nn: 'Ankerplassar',
+        en: 'Anchorages',
+      },
+      layers: 'ankerplasser_wms',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.ankerplasser',
+      queryable: true,
+      useLegendGraphic: true,
+    },
+    {
+      id: 'sjoFerdselsforbud',
+      name: {
+        nb: 'Ferdselsforbud',
+        nn: 'Ferdselsforbod',
+        en: 'Access restrictions',
+      },
+      layers: 'ferdselsforbud',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/vern_restriksjonsomraader/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'sjoMilitaereForbudsomraader',
+      name: {
+        nb: 'Militære forbudsområder',
+        nn: 'Militære forbodsområde',
+        en: 'Military exclusion zones',
+      },
+      layers: 'militereforbudsomradesjo',
+      categoryId: 'sjo',
+      groupid: 14,
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.militereforbudsomradersjo',
+      queryable: true,
+      infoFormat: 'application/vnd.ogc.gml',
+      useLegendGraphic: true,
+    },
+
     // --- Dybdedatakvalitet layers ---
     {
       id: 'sjoDybdedatakvalitetSjokart',

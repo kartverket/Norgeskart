@@ -6,9 +6,9 @@ export const fastmerkerLayerConfig: ThemeLayerConfig = {
       id: 'fastmerker',
       groupid: 13,
       name: {
-        nb: 'Fastmerker',
-        nn: 'Fastmerke',
-        en: 'Reference marks',
+        nb: 'Terreng og kartgrunnlag',
+        nn: 'Terreng og kartgrunnlag',
+        en: 'Terrain and map data',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.fastmerker2',
       // MapServer only offers text/html, text/plain and GML; json/text/xml raise InvalidFormat

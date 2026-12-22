@@ -1,5 +1,4 @@
 import { borderConfig } from './config/themeLayers/borders';
-import { dekningConfig } from './config/themeLayers/dekning';
 import { fastmerkerLayerConfig } from './config/themeLayers/fastmerker';
 import { historicalMapsConfig } from './config/themeLayers/historicalMaps';
 import { outdoorRecreationLayerConfig } from './config/themeLayers/outdoorRecreation';
@@ -57,9 +56,11 @@ export interface ThemeLayerDefinition {
     nn: string;
     en: string;
   };
-  type?: 'wms' | 'geojson';
+  type?: 'wms' | 'geojson' | 'xyz';
   wmsUrl?: string;
   geojsonUrl?: string;
+  geojsonBbox?: boolean;
+  xyzUrl?: string;
   sourceEpsg?: string;
   style?: ThemeLayerStyle;
   legendUrl?: string;
@@ -99,7 +100,6 @@ const getThemeLayerConfig = () => {
     tilgjengelighetConfig,
     placeNamesConfig,
     fastmerkerLayerConfig,
-    dekningConfig,
   ];
 
   for (const config of configs) {

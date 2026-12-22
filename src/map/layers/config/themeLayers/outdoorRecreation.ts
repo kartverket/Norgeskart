@@ -1,4 +1,7 @@
+import { getEnv } from '../../../../env';
 import { ThemeLayerConfig } from '../../themeLayerConfigApi';
+
+const env = getEnv();
 
 export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
   categories: [
@@ -6,9 +9,9 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       id: 'outdoorRecreation',
       groupid: 5,
       name: {
-        nb: 'Tur- og friluftsruter',
-        nn: 'Tur- og friluftsruter',
-        en: 'Hiking and outdoor routes',
+        nb: 'Natur- og friluftsliv',
+        nn: 'Natur- og friluftsliv',
+        en: 'Nature and outdoor recreation',
       },
       wmsUrl: 'https://wms.geonorge.no/skwms1/wms.friluftsruter2',
     },
@@ -68,32 +71,6 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       useLegendGraphic: true,
     },
     {
-      id: 'skiingTrails',
-      name: {
-        nb: 'Skiløyper',
-        nn: 'Skiløyper',
-        en: 'Ski trails',
-      },
-      layers: 'Skiloype',
-      categoryId: 'outdoorRecreation',
-      groupid: 5,
-      legacyId: 'norgeskart.1013',
-      queryable: true,
-    },
-    {
-      id: 'bikeTrails',
-      name: {
-        nb: 'Sykkelruter',
-        nn: 'Sykkelruter',
-        en: 'Bike trails',
-      },
-      layers: 'Sykkelrute',
-      categoryId: 'outdoorRecreation',
-      groupid: 5,
-      legacyId: 'norgeskart.1014',
-      queryable: true,
-    },
-    {
       id: 'waterTrails',
       name: {
         nb: 'Andre ruter',
@@ -105,6 +82,82 @@ export const outdoorRecreationLayerConfig: ThemeLayerConfig = {
       groupid: 5,
       legacyId: 'norgeskart.1015',
       queryable: true,
+    },
+    {
+      id: 'slopeMap',
+      name: {
+        nb: 'Bratthetskart',
+        nn: 'Brattleikskart',
+        en: 'Slope map',
+      },
+      type: 'xyz',
+      xyzUrl:
+        'https://gis3.nve.no/arcgis/rest/services/wmts/Bratthet_2024/MapServer/tile/{z}/{y}/{x}',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      queryable: false,
+      noLegend: true,
+    },
+    {
+      id: 'slopeAndRunoutAreaMap',
+      name: {
+        nb: 'Bratthets- og utløpsområdekart',
+        nn: 'Brattleiks- og utløpsområdekart',
+        en: 'Slope and runout area map',
+      },
+      type: 'xyz',
+      xyzUrl:
+        'https://gis3.nve.no/arcgis/rest/services/wmts/Bratthet_med_utlop_2024/MapServer/tile/{z}/{y}/{x}',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      queryable: false,
+      noLegend: true,
+    },
+    {
+      id: 'protectedAreas',
+      name: {
+        nb: 'Naturvernområder',
+        nn: 'Naturvernområde',
+        en: 'Protected areas',
+      },
+      layers: 'naturvern_omraade',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/vern/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'stateSecuredOutdoorAreas',
+      name: {
+        nb: 'Statlig sikra friluftsområder',
+        nn: 'Statleg sikra friluftslivsområde',
+        en: 'State-secured outdoor recreation areas',
+      },
+      layers: 'friluftsliv_statlig_sikra',
+      categoryId: 'outdoorRecreation',
+      groupid: 5,
+      wmsUrl:
+        'https://kart3.miljodirektoratet.no/arcgis/services/friluftsliv_statlig_sikra/MapServer/WMSServer',
+      queryable: true,
+      infoFormat: 'application/geo+json',
+      useLegendGraphic: true,
+    },
+    {
+      id: 'osloMarkaBorder',
+      name: {
+        nb: 'Markagrensen',
+        nn: 'Markagrensa',
+        en: 'Oslo Marka border',
+      },
+      layers: 'Markagrensen',
+      categoryId: 'outdoorRecreation',
+      wmsUrl: env.layerProviderParameters.geoNorgeWMS.baseUrl + '.markagrensen',
+      groupid: 5,
+      legacyId: 'norgeskart.1026',
+      queryable: false,
     },
   ],
 };

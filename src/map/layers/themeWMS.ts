@@ -1,7 +1,7 @@
 import ImageLayer from 'ol/layer/Image.js';
 import TileLayer from 'ol/layer/Tile';
 import VectorLayer from 'ol/layer/Vector';
-import { ImageWMS, TileWMS } from 'ol/source';
+import { ImageWMS, TileWMS, XYZ } from 'ol/source';
 import { createGeoJsonThemeLayer } from './themeGeoJson';
 import type {
   ThemeLayerConfig,
@@ -64,16 +64,23 @@ type StedsnavnLayerName =
   | 'collectiveDecision3MonthsPlaceNames'
   | 'collectiveDecision1MonthPlaceNames';
 
-type PropertyLayerName = 'adresses' | 'buildings' | 'parcels';
+type PropertyLayerName = 'adresses' | 'buildings' | 'parcels' | 'bopliktAreas';
 type OutdoorsLifeLayerName =
+  | 'protectedAreas'
+  | 'stateSecuredOutdoorAreas'
   | 'hikingTrails'
-  | 'skiingTrails'
   | 'routeInfoPoints'
-  | 'bikeTrails'
-  | 'waterTrails';
-type FactsLayerName = 'osloMarkaBorder';
+  | 'waterTrails'
+  | 'slopeMap'
+  | 'slopeAndRunoutAreaMap'
+  | 'osloMarkaBorder';
 
 type SjoLayerName =
+  | 'sjoAnkerplasser'
+  | 'sjoFartsgrenserFritidsfartoy'
+  | 'sjoVrakOgHefter'
+  | 'sjoFerdselsforbud'
+  | 'sjoMilitaereForbudsomraader'
   | 'sjoDybdedatakvalitetSjokart'
   | 'sjoIkkeSjomalt'
   | 'sjoFarligeBolger'
@@ -116,7 +123,6 @@ type ConfigThemeLayerName =
 export type ThemeLayerName =
   | PropertyLayerName
   | OutdoorsLifeLayerName
-  | FactsLayerName
   | HistoricalMapsLayerName
   | StedsnavnLayerName
   | ConfigThemeLayerName
@@ -126,10 +132,10 @@ export const QUERYABLE_LAYERS: ThemeLayerName[] = [
   'adresses',
   'buildings',
   'parcels',
+  'protectedAreas',
+  'stateSecuredOutdoorAreas',
   'hikingTrails',
-  'skiingTrails',
   'routeInfoPoints',
-  'bikeTrails',
   'waterTrails',
 ];
 
@@ -140,6 +146,22 @@ export const createThemeLayerFromConfig = (
 ): TileLayer | VectorLayer | ImageLayer<ImageWMS> | null => {
   if (layerDef.type === 'geojson' && layerDef.geojsonUrl) {
     return createGeoJsonThemeLayer(layerDef, projection);
+  }
+
+  if (layerDef.type === 'xyz' && layerDef.xyzUrl) {
+    return new TileLayer({
+      source: new XYZ({
+        url: layerDef.xyzUrl,
+        projection: 'EPSG:3857',
+        transition: 0,
+      }),
+      properties: {
+        id: `theme.${layerDef.id}`,
+        queryable: false,
+        layerTitle: layerDef.name.nb || layerDef.id,
+      },
+      preload: 1,
+    });
   }
 
   if (!layerDef.layers) {
