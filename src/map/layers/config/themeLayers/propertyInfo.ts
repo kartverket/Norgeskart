@@ -40,6 +40,10 @@ export const propertyInfoConfig: ThemeLayerConfig = {
       groupid: 30,
       queryable: false,
       noLegend: true,
+      style: {
+        fill: { color: 'rgba(29, 78, 137, 0.12)' },
+        stroke: { color: '#1D4E89', width: 2 },
+      },
     },
     {
       id: 'addresses',
