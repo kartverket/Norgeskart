@@ -64,11 +64,7 @@ type StedsnavnLayerName =
   | 'collectiveDecision3MonthsPlaceNames'
   | 'collectiveDecision1MonthPlaceNames';
 
-type PropertyLayerName =
-  | 'adresses'
-  | 'buildings'
-  | 'parcels'
-  | 'bopliktAreas';
+type PropertyLayerName = 'adresses' | 'buildings' | 'parcels' | 'bopliktAreas';
 type OutdoorsLifeLayerName =
   | 'protectedAreas'
   | 'stateSecuredOutdoorAreas'

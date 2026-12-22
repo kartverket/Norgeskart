@@ -124,8 +124,7 @@ export const sjoConfig: ThemeLayerConfig = {
       layers: 'militereforbudsomradesjo',
       categoryId: 'sjo',
       groupid: 14,
-      wmsUrl:
-        'https://wms.geonorge.no/skwms1/wms.militereforbudsomradersjo',
+      wmsUrl: 'https://wms.geonorge.no/skwms1/wms.militereforbudsomradersjo',
       queryable: true,
       infoFormat: 'application/vnd.ogc.gml',
       useLegendGraphic: true,
