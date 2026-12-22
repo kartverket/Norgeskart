@@ -10,41 +10,10 @@ export const propertyInfoConfig: ThemeLayerConfig = {
         nn: 'Eigedom og adresser',
         en: 'Properties and addresses',
       },
-    },
-    {
-      id: 'cadastralData',
-      groupid: 31,
-      name: {
-        nb: 'Velg matrikkeldata',
-        nn: 'Vel matrikkeldata',
-        en: 'Select cadastral data',
-      },
-      parentId: 'propertyInfo',
       wmsUrl: 'https://api.norgeskart.no/v1/matrikkel/wms',
     },
   ],
   layers: [
-    {
-      id: 'bopliktAreas',
-      name: {
-        nb: 'Bopliktområder',
-        nn: 'Bopliktområde',
-        en: 'Residence obligation areas',
-      },
-      type: 'geojson',
-      geojsonUrl:
-        'https://inndelinger.api.kartverket.no/v1/collections/bopliktomraade/items?f=json&limit=100',
-      geojsonBbox: true,
-      sourceEpsg: 'EPSG:4326',
-      categoryId: 'propertyInfo',
-      groupid: 30,
-      queryable: false,
-      noLegend: true,
-      style: {
-        fill: { color: 'rgba(29, 78, 137, 0.12)' },
-        stroke: { color: '#1D4E89', width: 2 },
-      },
-    },
     {
       id: 'addresses',
       name: {
@@ -53,7 +22,7 @@ export const propertyInfoConfig: ThemeLayerConfig = {
         en: 'Addresses',
       },
       layers: 'matrikkel:MATRIKKELADRESSEWFS,matrikkel:VEGADRESSEWFS',
-      categoryId: 'cadastralData',
+      categoryId: 'propertyInfo',
       groupid: 31,
       legacyId: 'seeiendom.1011',
       queryable: true,
@@ -69,7 +38,7 @@ export const propertyInfoConfig: ThemeLayerConfig = {
         en: 'Buildings',
       },
       layers: 'matrikkel:BYGNINGWFS',
-      categoryId: 'cadastralData',
+      categoryId: 'propertyInfo',
       groupid: 31,
       legacyId: 'seeiendom.1012',
       queryable: true,
@@ -97,7 +66,7 @@ export const propertyInfoConfig: ThemeLayerConfig = {
         en: 'Plots and borders',
       },
       layers: 'matrikkel:TEIGGRENSEWFS,matrikkel:TEIGWFS',
-      categoryId: 'cadastralData',
+      categoryId: 'propertyInfo',
       groupid: 31,
       legacyId: 'seeiendom.1013',
       queryable: true,
@@ -106,6 +75,27 @@ export const propertyInfoConfig: ThemeLayerConfig = {
       // Legend shows default styles (STYLE is not passed to GetLegendGraphic).
       useLegendGraphic: true,
       singleImage: true,
+    },
+    {
+      id: 'bopliktAreas',
+      name: {
+        nb: 'Bopliktområder',
+        nn: 'Bopliktområde',
+        en: 'Residence obligation areas',
+      },
+      type: 'geojson',
+      geojsonUrl:
+        'https://inndelinger.api.kartverket.no/v1/collections/bopliktomraade/items?f=json&limit=100',
+      geojsonBbox: true,
+      sourceEpsg: 'EPSG:4326',
+      categoryId: 'propertyInfo',
+      groupid: 30,
+      queryable: false,
+      noLegend: true,
+      style: {
+        fill: { color: 'rgba(29, 78, 137, 0.12)' },
+        stroke: { color: '#1D4E89', width: 2 },
+      },
     },
   ],
 };

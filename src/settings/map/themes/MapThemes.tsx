@@ -165,20 +165,28 @@ export const MapThemes = () => {
 
   const getActiveCategoryCount = useCallback(
     (theme: Theme): number => {
-      return theme.subThemes.reduce((count, subTheme) => {
-        return (
+      const activeInSubThemes = theme.subThemes.reduce(
+        (count, subTheme) =>
           count +
-          subTheme.layers.filter((layer) => isLayerChecked(layer.name)).length
-        );
-      }, 0);
+          subTheme.layers.filter((layer) => isLayerChecked(layer.name)).length,
+        0,
+      );
+      const activeInDirectLayers = theme.directLayers.filter((layer) =>
+        isLayerChecked(layer.name),
+      ).length;
+
+      return activeInSubThemes + activeInDirectLayers;
     },
     [isLayerChecked],
   );
 
   const getTotalCategoryLayers = useCallback((theme: Theme): number => {
-    return theme.subThemes.reduce((count, subTheme) => {
-      return count + subTheme.layers.length;
-    }, 0);
+    const subThemeLayerCount = theme.subThemes.reduce(
+      (count, subTheme) => count + subTheme.layers.length,
+      0,
+    );
+
+    return subThemeLayerCount + theme.directLayers.length;
   }, []);
 
   const toggleLayer = useCallback(
