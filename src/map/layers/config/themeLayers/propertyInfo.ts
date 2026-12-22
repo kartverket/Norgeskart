@@ -25,6 +25,23 @@ export const propertyInfoConfig: ThemeLayerConfig = {
   ],
   layers: [
     {
+      id: 'bopliktAreas',
+      name: {
+        nb: 'Bopliktområder',
+        nn: 'Bopliktområde',
+        en: 'Residence obligation areas',
+      },
+      type: 'geojson',
+      geojsonUrl:
+        'https://inndelinger.api.kartverket.no/v1/collections/bopliktomraade/items?f=json&limit=100',
+      geojsonBbox: true,
+      sourceEpsg: 'EPSG:4326',
+      categoryId: 'propertyInfo',
+      groupid: 30,
+      queryable: false,
+      noLegend: true,
+    },
+    {
       id: 'addresses',
       name: {
         nb: 'Adresser',

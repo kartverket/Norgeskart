@@ -3,6 +3,8 @@ import { FeatureLike } from 'ol/Feature';
 import { GeoJSON } from 'ol/format';
 import { Geometry } from 'ol/geom';
 import VectorLayer from 'ol/layer/Vector';
+import { bbox } from 'ol/loadingstrategy.js';
+import { transformExtent } from 'ol/proj.js';
 import VectorSource from 'ol/source/Vector';
 import { Fill, Stroke, Style, Text } from 'ol/style';
 import type {
@@ -52,9 +54,21 @@ export const createGeoJsonThemeLayer = (
   mapProjection: string,
 ): VectorLayer => {
   const sourceEpsg = layerDef.sourceEpsg ?? 'EPSG:4326';
+  const geojsonUrl = layerDef.geojsonUrl;
+
+  if (!geojsonUrl) {
+    throw new Error(`GeoJSON URL is required for layer ${layerDef.id}`);
+  }
 
   const vectorSource = new VectorSource<Feature<Geometry>>({
-    url: layerDef.geojsonUrl,
+    url: layerDef.geojsonBbox
+      ? (extent, _resolution, projection) => {
+          const bboxExtent = transformExtent(extent, projection, sourceEpsg);
+          const separator = geojsonUrl.includes('?') ? '&' : '?';
+          return `${geojsonUrl}${separator}bbox=${bboxExtent.join(',')}`;
+        }
+      : geojsonUrl,
+    ...(layerDef.geojsonBbox ? { strategy: bbox } : {}),
     format: new GeoJSON({
       dataProjection: sourceEpsg,
       featureProjection: mapProjection,

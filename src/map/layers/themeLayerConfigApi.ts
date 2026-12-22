@@ -59,6 +59,7 @@ export interface ThemeLayerDefinition {
   type?: 'wms' | 'geojson' | 'xyz';
   wmsUrl?: string;
   geojsonUrl?: string;
+  geojsonBbox?: boolean;
   xyzUrl?: string;
   sourceEpsg?: string;
   style?: ThemeLayerStyle;
