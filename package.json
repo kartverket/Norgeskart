@@ -25,7 +25,7 @@
     "@tanstack/react-query": "^5.108.8",
     "@types/geojson": "^7946.0.16",
     "chart.js": "^4.6.3",
-    "fast-xml-parser": "^5.12.1",
+    "fast-xml-parser": "^5.12.2",
     "i18next": "^27.2.14",
     "i18next-browser-languagedetector": "^8.3.1",
     "jotai": "^3.1.0",
